@@ -8,6 +8,8 @@ import {
   poemHorizons,
   horizonForPoem,
   horizonForVisit,
+  horizonForOpening,
+  openingHorizons,
   horizonNotHere
 } from '../src/horizons.js';
 import { liftSky } from '../scripts/prepare-horizon.js';
@@ -34,6 +36,23 @@ test('one horizon to a poem, as many poems as there are files', () => {
 test('a horizon line is a share of the height', () => {
   for (const [name, { line }] of Object.entries(HORIZONS)) {
     assert.ok(line > 0 && line < 1, `${name}: line ${line}`);
+  }
+});
+
+test('a top is above its line, and inside the file', () => {
+  for (const [name, { line, top }] of Object.entries(HORIZONS)) {
+    if (top === undefined) continue;
+    assert.ok(top >= 0 && top < line, `${name}: top ${top} against line ${line}`);
+  }
+});
+
+test('the opening draws only from its own still waters', () => {
+  assert.ok(openingHorizons.length > 1);
+  for (const name of openingHorizons) assert.ok(HORIZONS[name], `${name} is not in HORIZONS`);
+  assert.equal(horizonForOpening(() => 0).name, openingHorizons[0]);
+  assert.equal(horizonForOpening(() => 0.999999).name, openingHorizons[openingHorizons.length - 1]);
+  for (let i = 0; i < 200; i++) {
+    assert.ok(openingHorizons.includes(horizonForOpening().name));
   }
 });
 
@@ -83,7 +102,10 @@ test('a lifted sky goes to the paper and the land does not move', () => {
   const before = Uint8Array.from(grey);
   const sky = liftSky(grey, width, height, 0.6);
   assert.equal(sky, 160);
-  for (let y = 0; y < 4; y++) {
+  // The print's own top edge goes to paper whatever is on it, so that a
+  // horizon set lower than its height has no line where the photograph begins.
+  assert.ok(grey.slice(0, width).every(value => value === 255), 'the top edge is paper');
+  for (let y = 1; y < 4; y++) {
     assert.equal(grey[y * width], 255, `row ${y}: the sky reaches the paper`);
     assert.equal(grey[y * width + 1], 30, `row ${y}: the ridge keeps its dark`);
   }

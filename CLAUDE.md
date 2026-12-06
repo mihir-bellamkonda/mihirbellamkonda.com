@@ -669,7 +669,7 @@ a click, and does not navigate.
 
 ## The horizons
 
-Every page ends on a landscape. `HorizonBand.vue` sits directly above the
+Every page ends on a horizon. `HorizonBand.vue` sits directly above the
 footer, full bleed, and the paper above it becomes sky: the photograph is
 **multiplied** into the bone ground, so its pale sky simply is the paper, and
 its top is dissolved by a mask so there is no edge where the page stops and the
@@ -681,16 +681,24 @@ the sky goes dark into the dark paper and the ground comes up pale into the
 pale band. That is the house rule about dark mode made literal, not an
 exception to it.
 
-The library is a stand-in: twenty-seven public-domain landscapes from
-Wikimedia Commons — Adams's National Parks series, Le Gray's seas, Steichen,
-Watkins, O'Sullivan — holding the place of the poet's own photographs.
+The library is a stand-in: thirty-three public-domain photographs from
+Wikimedia Commons holding the place of the poet's own. It began as
+twenty-seven landscapes, eleven of them mountains, and in December 2026 the
+poet said too many mountains and asked for textures — trees, bark, stones.
+Nine mountains went, and the library now runs: Adams's lakes and geysers, Le
+Gray's seas, Emerson's Norfolk Broads; Lange's tractored-out farm and Delano's
+cotton field; O'Sullivan's dunes, Carnac's stone rows, the Aqua Claudia,
+Vesuvius erupting in 1872; Atget's trunk and roots at Saint-Cloud and Le
+Gray's path and tree at Fontainebleau, seen close, where the horizon is the
+forest floor; Stieglitz's rail yard; two mountains; and two views from above,
+Coburn's Madison Square in snow and Apollo 8's black-and-white Earthrise.
 Sources, rights and crops are in `public/horizons/README.md`, and `verify`
 fails a file that is not recorded there.
 
 - **Prepare a horizon with the script.**
   `node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]`
-  crops, greys, softens and stretches onto 16-246, so five photographers and a
-  century of fading read as one roll of film. Crop to a band about 2.2 to 1
+  crops, greys, softens and stretches onto 16-246, so a dozen photographers and
+  a century of fading read as one roll of film. Crop to a band about 2.2 to 1
   around the horizon. `verify` checks width (1600 at least), shape, that the
   tones reach the house black and white, and weight (under 400 kB).
 - **`line` is where the horizon is in the file**, as a share of its height.
@@ -701,13 +709,43 @@ fails a file that is not recorded there.
   puts `line` at `LINE_AT` (0.64) of the band from the size the image is
   really drawn at, and redoes it on resize. A new horizon needs its line
   measured by eye; get it wrong and the ground floats or the sky is cut.
+  Where the subject is not a skyline — a wagon on a dune, a forest path — the
+  line is the ground the subject stands on.
+- **`top` is the highest thing that must be drawn whole**, and it wins over
+  the line. A laptop's slice is too thin to hold a summit and the line below
+  it, and seated by the line alone Summer's peaks and The Dinner Party's cone
+  lost their tips, which the poet called horrible. `place()` brings the
+  picture down until `top` sits at `CLEAR_AT` (0.46 of the band under the long
+  dissolve, 0.3 under the short one), sending the line lower, off the foot if
+  it must. A `paper` horizon can come down further than its height allows,
+  with paper opened above it (`--gap`, at most 0.42 of the band); its print's
+  top rows are feathered to paper by `liftSky()` so there is no edge where it
+  begins. **Never set `top` near the top of an unlifted file**: a long dissolve
+  cannot open paper, so the band comes down to the top of the file and shows
+  only sky. Home Alone did, with its `top` on a cloud.
 - **A poem's horizon is its own and never changes**, like its plate. Chosen,
-  not dealt, and by the folio's rule: nothing that names the poem's objects
-  back to it. A test and `verify` both fail if a poem has none or two poems
-  share one. **The opening and the index draw one at random per visit** — the
-  name page's licence, because neither is a poem. The 404 has the one horizon
-  no poem has, a lake with a cone of rock and nobody fishing, and since that
-  page has no footer its land runs off the bottom of the screen.
+  not dealt. It used to follow the folio's rule, nothing that names the
+  poem's objects back to it, and the poet asked for better thematic matches,
+  so it is now **an echo the poem has to be read to hear**: Summer, which
+  quotes "This land is your land", ends on Lange's emptied Texas farm; My
+  Mentorship Problem, whose speaker writes about volcanoes for a mentor who
+  cites Goethe, on Vesuvius, which Goethe climbed; Brahmanda, which ends the
+  world on an egg, on the earth rising over the moon; Circling Figures, with
+  its traffic circle and wheeling pigeon, on Coburn's ring of paths in
+  Madison Square. Still nothing that illustrates a line. A test and `verify`
+  both fail if a poem has none or two poems share one. **The index draws one
+  at random per visit** — the name page's licence, because it is not a poem.
+  The 404 has the one horizon no poem has, a lake with a cone of rock and
+  nobody fishing, and since that page has no footer its land runs off the
+  bottom of the screen.
+- **The opening draws only from still water** (`OPENING` in
+  `src/horizons.js`), because its corner word stands in the top quarter of
+  the band's sky and the poet did not like it overlapping the picture. A
+  mountain rising into that sky put the word on the land. It also passes
+  `line-at="0.8"` to `HorizonBand.vue`, lower than a poem page's 0.64, so that
+  even Mount Sheridan's range stays under the word on a laptop. Measured at
+  1440×900, the word's box covers 6% to 27% of the band from its top. A
+  horizon joins the opening only if it clears that on a laptop in both modes.
 - **It develops once.** The print comes up out of the paper over about three
   seconds the first time it is on screen and image and viewport have both
   arrived, and stays developed. As the band crosses the screen the photograph
@@ -738,22 +776,36 @@ fails a file that is not recorded there.
   (`--horizon-filter-paper`), so the land meets the page and its outline is
   where the picture ends. `verify` holds a `paper` horizon's white point at 252
   or over and every other at 240-250, so the flag and the file cannot drift
-  apart. **Nine of twenty-seven, chosen by eye on laptop and phone in both
-  modes**: teton-lake, jackson-lake, barren-range, owens-valley, rac-lake,
-  firehole, canyon-rim, rain-field, shoshone. Three ways it fails, all seen:
-  cloud breaks into dark smudges on bare paper (Song, The Horse, Summer,
-  Snake River); a summit of snow against grey goes to paper with the sky (The
-  Carpenter's Grand Teton vanished on a phone and left flecks of rock); and a
-  tree with light through its branches goes to white flecks (Merced). Check a
-  new one on a phone, which shows the whole height of the file and therefore
-  all of its sky.
+  apart. **Twelve of thirty-three, chosen by eye on laptop and phone in both
+  modes**: jackson-lake, barren-range, owens-valley, firehole, canyon-rim,
+  rain-field, shoshone, tractored-out, cotton-field, carnac, aqua-claudia,
+  earthrise. Three ways it fails, all seen: cloud breaks into dark smudges on
+  bare paper; a summit of snow against grey goes to paper with the sky (a
+  Grand Teton vanished on a phone and left flecks of rock); and a tree with
+  light through its branches goes to white flecks (Watkins's Merced, since
+  retired). Check a new one on a phone, which shows the whole height of the
+  file and therefore all of its sky.
+- **Soft cloud can be kept on paper, if the lift is keyed to the real line.**
+  Love Outside Poems' sky came out as a grey slab with a ruled top, and the
+  poet asked for the clouds to be catered to. Its line had been recorded at
+  0.12 where the rim is at 0.17, and the lift fades out over the 0.14 above
+  the line, so it barely touched the sky. Keyed to 0.17, the open sky goes to
+  paper and the rounded clouds stay as soft grey bodies that end on their own
+  edges. That is different from broken cloud, which still smudges.
+- **A black sky is negated.** Earthrise's sky is the black of space; negated
+  it is paper, the lunar ground turns pale and the earth comes up dark, like
+  an egg. In dark mode the band is printed as its own negative, which makes it
+  the photograph again. Its lift is run past the rim (`--lift 0.45` against a
+  line of 0.35), because a negated black has no tone to lose and the usual
+  fade toward the line left a grey glow the moon has no air to make.
 - The strength of all of it is six tokens in `style.css`: `--horizon-blend`,
   `--horizon-filter`, `--horizon-filter-paper`, `--horizon-ink` (0.6 light, 0.42 dark), `--horizon-ink-held`
   (what a resting pointer brings it up to, 0.74 and 0.54) and `--horizon-grain`.
   It shipped at 0.78 and 0.58 and the poet asked for subtler. The dark values are
   lower because a negative's pale ground against a pale band is louder than a
-  dark ground against a dark one; Merced, whose dark pines invert to pale, is
-  still the loudest of the set at night.
+  dark ground against a dark one. Circling Figures' Madison Square, whose
+  snow inverts dark and whose paths come up pale, is the loudest of the set at
+  night.
 - On the opening the band overlaps the space under the name, and the name sits
   over it (`z-index`), so the land is in view on a laptop without scrolling.
   On the 404, `main` is `flex: 1 1 0px`, not `flex: 1`: a percentage basis in a

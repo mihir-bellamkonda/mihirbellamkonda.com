@@ -73,10 +73,14 @@
       /></a>
     </div>
 
-    <!-- A different horizon every visit, like the word above it. On a laptop
-         it sits at the foot of the first screen, so the opening is a name, a
-         paragraph, and a landscape coming up under them. -->
-    <HorizonBand class="opening-horizon" :horizon="horizon" />
+    <!-- A different horizon every visit, like the word above it, and always
+         still water: the word stands in the top quarter of the band, and only
+         water keeps the land down at the line and that sky open. The line is
+         set lower than on a poem page, at 0.8, so a far range like Mount
+         Sheridan's stays under the word on a laptop rather than running
+         behind it. On a laptop it sits at the foot of the first screen, so the
+         opening is a name, a paragraph, and a shore coming up under them. -->
+    <HorizonBand class="opening-horizon" :horizon="horizon" :line-at="0.8" />
 
     <FooterNav here="about" />
   </div>
@@ -88,9 +92,9 @@ import FooterNav from './FooterNav.vue';
 import AsemicMarks from './AsemicMarks.vue';
 import HorizonBand from './HorizonBand.vue';
 import poems from '../poems.json';
-import { horizonForVisit } from '../horizons.js';
+import { horizonForOpening } from '../horizons.js';
 
-const horizon = horizonForVisit();
+const horizon = horizonForOpening();
 
 /**
  * A different word every visit, drawn from every word in the book.

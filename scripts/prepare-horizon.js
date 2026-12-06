@@ -8,8 +8,8 @@
  * that nothing found survives into it as found: it is cropped away from its
  * mount and any caption or border, it loses its colour (the albumen browns and
  * the archive's scanner blue alike), and its ends are stretched to the same
- * black point and white point as every other horizon, so twenty-eight
- * photographs taken across ninety years read as one roll of film.
+ * black point and white point as every other horizon, so photographs taken
+ * from 1856 to 1968 read as one roll of film.
  *
  *   node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]
  *
@@ -101,6 +101,9 @@ export async function prepareHorizon(source, destination, options = {}) {
   return { width, height, low, high, sky };
 }
 
+// How far down a lifted print its top edge takes to reach full strength.
+const EDGE_FEATHER = 0.045;
+
 const smoothstep = (from, to, x) => {
   const t = Math.max(0, Math.min(1, (x - from) / (to - from)));
   return t * t * (3 - 2 * t);
@@ -150,12 +153,18 @@ export function liftSky(grey, width, height, line) {
     const strength = 1 - smoothstep(line - 0.14, line - 0.01, t);
     if (strength <= 0) continue;
     const white = 255 - strength * (255 - sky);
+    // The print's own top edge goes to paper too. The band can set a lifted
+    // horizon lower than its height, with paper above it (HorizonBand.vue),
+    // and where the photographer's frame cut through a cloud that cut would
+    // otherwise be the one hard line in the sky.
+    const edge = 1 - smoothstep(0, EDGE_FEATHER, t);
     for (let x = 0; x < width; x++) {
       const i = y * width + x;
       const value = grey[i];
       const lifted = Math.min(255, value * 255 / white);
       const held = smoothstep(35, 150, value);
-      grey[i] = Math.round(value + (lifted - value) * held);
+      const sky = value + (lifted - value) * held;
+      grey[i] = Math.round(sky + (255 - sky) * edge);
     }
   }
   return sky;

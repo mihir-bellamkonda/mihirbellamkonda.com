@@ -8,7 +8,7 @@
     class="horizon"
     :class="{ 'is-exposed': exposed, 'is-paper': horizon.paper }"
     :data-horizon="horizon.name"
-    :style="{ '--seat': seat, '--drift': drift }"
+    :style="{ '--seat': seat, '--gap': gap, '--drift': drift }"
     aria-hidden="true"
     @pointermove="look"
     @pointerleave="drift = 0"
@@ -53,7 +53,10 @@ import { prefersReducedMotion } from '../motion.js';
  */
 
 const props = defineProps({
-  horizon: { type: Object, default: null }
+  horizon: { type: Object, default: null },
+  // Where this page wants the line, if not at LINE_AT. The opening sets it
+  // lower, because its corner word stands in the top of the band's sky.
+  lineAt: { type: Number, default: null }
 });
 
 // Where the horizon line sits in the band, from the top. Low enough that the
@@ -61,12 +64,24 @@ const props = defineProps({
 // ground below it for the footer to cut.
 const LINE_AT = 0.64;
 
+// How far down the band the highest thing in a photograph that must be drawn
+// whole (`top` in src/horizons.js: a summit, the cone of a geyser, the upper
+// edge of a cloud) has to sit, so that it is below the dissolve rather than
+// faded through or cut off by the band's edge. The long dissolve is still at
+// 0.82 by 58% of the band; the short one is done by 26%.
+const CLEAR_AT = { veil: 0.46, paper: 0.3 };
+// A lifted sky's top rows are the paper, so it can be set lower in the band
+// than its own height allows, with paper above it, and nobody can see where
+// the photograph begins. Never more than this, or the land loses its room.
+const GAP_MAX = 0.42;
+
 const frame = ref(null);
 const loaded = ref(false);
 const seen = ref(false);
 const exposed = ref(false);
 const drift = ref(0);
 const seat = ref('50%');
+const gap = ref('0px');
 let observer = null;
 let resizer = null;
 let canLook = false;
@@ -76,7 +91,8 @@ watch([loaded, seen], ([isLoaded, isSeen]) => {
 });
 
 /**
- * Seat the photograph so its horizon falls at LINE_AT of the band.
+ * Seat the photograph so its horizon falls at LINE_AT of the band, and its
+ * top is never cut.
  *
  * The band is cover-fitted, so on a wide screen it shows a thin slice of a
  * tall image and on a phone nearly the whole of it. A fixed object-position
@@ -84,21 +100,57 @@ watch([loaded, seen], ([isLoaded, isSeen]) => {
  * band on a laptop, where the mask has already dissolved it. This works out
  * which slice puts the file's own line (`horizon.line`) where the band wants
  * it, from the size the image is actually drawn at.
+ *
+ * Then the top. A laptop sees a slice too thin to hold both the line and a
+ * summit high above it, and seating by the line alone took the tips off the
+ * peaks, which reads as a mistake rather than as a crop. So where a
+ * photograph names its `top`, that wins: the picture comes down until the top
+ * is clear of the dissolve, and the line goes lower, off the foot of the band
+ * if it has to. The ground runs into the footer either way. A lifted sky can
+ * come down further than its own height allows, with paper above it.
  */
 function place() {
   const el = frame.value;
   const img = el?.querySelector('img');
-  const line = props.horizon?.line;
+  const horizon = props.horizon;
+  const line = horizon?.line;
   if (!el || !img?.naturalWidth || typeof line !== 'number') return;
   const width = el.clientWidth;
   const height = el.clientHeight;
-  const drawn = img.naturalHeight * Math.max(width / img.naturalWidth, height / img.naturalHeight);
-  if (Math.abs(drawn - height) < 1) {
-    seat.value = '50%';
+  const ratio = img.naturalHeight / img.naturalWidth;
+  const drawn = Math.max(width * ratio, height);
+  const slack = height - drawn;
+
+  // The photograph's top edge, in pixels down the band: at most 0, at least
+  // whatever still covers the foot.
+  const at = props.lineAt ?? LINE_AT;
+  let edge = slack < -0.5 ? Math.max(slack, Math.min(0, at * height - line * drawn)) : 0;
+  let opened = 0;
+
+  const keep = horizon.top;
+  if (typeof keep === 'number') {
+    const clear = (horizon.paper ? CLEAR_AT.paper : CLEAR_AT.veil) * height;
+    if (edge + keep * drawn < clear) edge = Math.min(0, clear - keep * drawn);
+    if (horizon.paper && edge + keep * drawn < clear) {
+      // Still short, with the photograph already flush to the top: open
+      // paper above it. The box the image covers shrinks by the gap, which
+      // on a screen that fits the photograph by its height shrinks the
+      // photograph too, so solve for whichever way it is fitted.
+      const byWidth = clear - keep * width * ratio;
+      opened = width * ratio >= height - byWidth
+        ? byWidth
+        : (clear - keep * height) / (1 - keep);
+      opened = Math.max(0, Math.min(GAP_MAX * height, opened));
+      edge = 0;
+    }
+  }
+
+  gap.value = `${opened.toFixed(1)}px`;
+  if (opened > 0) {
+    seat.value = '0%';
     return;
   }
-  const share = (LINE_AT * height - line * drawn) / (height - drawn);
-  seat.value = `${(Math.max(0, Math.min(1, share)) * 100).toFixed(2)}%`;
+  seat.value = slack < -0.5 ? `${((edge / slack) * 100).toFixed(2)}%` : '50%';
 }
 
 function arrived() {
@@ -176,9 +228,9 @@ onBeforeUnmount(() => {
 
 .horizon img {
   position: absolute;
-  inset: 0;
+  inset: var(--gap, 0px) 0 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% - var(--gap, 0px));
   object-fit: cover;
   object-position: 50% var(--seat, 50%);
   mix-blend-mode: var(--horizon-blend);

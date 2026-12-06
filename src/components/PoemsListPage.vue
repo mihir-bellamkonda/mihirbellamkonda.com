@@ -132,6 +132,9 @@
       <div class="rest"></div>
     </div>
 
+    <!-- The end of the list is a horizon, drawn fresh each visit. -->
+    <HorizonBand class="index-horizon" :horizon="horizon" />
+
     <FooterNav here="index" />
   </div>
 </template>
@@ -142,7 +145,11 @@ import FooterNav from './FooterNav.vue';
 import AsemicMarks from './AsemicMarks.vue';
 import SpecimenCollage from './SpecimenCollage.vue';
 import DrawnRule from './DrawnRule.vue';
+import HorizonBand from './HorizonBand.vue';
 import { temperFor } from '../slow-hand.js';
+import { horizonForVisit } from '../horizons.js';
+
+const horizon = horizonForVisit();
 
 const props = defineProps({
   poems: Array,
@@ -635,8 +642,19 @@ function firstLine(poem) {
   opacity: 0;
 }
 
+/* The horizon's empty sky carries most of what this used to. */
 .rest {
-  height: clamp(8rem, 30vh, 18rem);
+  height: clamp(3rem, 10vh, 6rem);
+}
+
+.index-horizon {
+  --horizon-height: clamp(11rem, 36vh, 21rem);
+}
+
+@media (max-width: 860px) {
+  .index-horizon {
+    --horizon-height: clamp(9rem, 28vh, 14rem);
+  }
 }
 
 @media (max-width: 1080px) {

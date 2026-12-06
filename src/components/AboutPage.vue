@@ -73,6 +73,11 @@
       /></a>
     </div>
 
+    <!-- A different horizon every visit, like the word above it. On a laptop
+         it sits at the foot of the first screen, so the opening is a name, a
+         paragraph, and a landscape coming up under them. -->
+    <HorizonBand class="opening-horizon" :horizon="horizon" />
+
     <FooterNav here="about" />
   </div>
 </template>
@@ -81,7 +86,11 @@
 import { defineAsyncComponent, ref } from 'vue';
 import FooterNav from './FooterNav.vue';
 import AsemicMarks from './AsemicMarks.vue';
+import HorizonBand from './HorizonBand.vue';
 import poems from '../poems.json';
+import { horizonForVisit } from '../horizons.js';
+
+const horizon = horizonForVisit();
 
 /**
  * A different word every visit, drawn from every word in the book.
@@ -175,8 +184,12 @@ function revealMail() {
   border-bottom-color: var(--a-hair);
 }
 
+/* The name used to arrive at a quarter of the way down a blank screen. The
+   screen now has ground at its foot, and the name sits a little higher over
+   it, so a laptop sees the whole opening — name, paragraph, landscape — at
+   once. */
 .opening {
-  padding: clamp(6rem, 26vh, 15rem) 0 0;
+  padding: clamp(6rem, 22vh, 13rem) 0 0;
   max-width: 42rem;
   display: flex;
   flex-direction: column;
@@ -247,8 +260,20 @@ function revealMail() {
   border-bottom-color: var(--accent);
 }
 
+/* The horizon's sky is empty paper at its top, so it is allowed to rise into
+   the room the corner word stands in rather than starting below it. The
+   page's own content stays above it. */
+.inner {
+  z-index: 1;
+}
+
 .rest {
-  height: clamp(6rem, 22vh, 14rem);
+  height: clamp(4.5rem, 12vh, 8rem);
+}
+
+.opening-horizon {
+  --horizon-height: clamp(9rem, 26vh, 16rem);
+  margin-top: calc(-1 * clamp(4.5rem, 12vh, 8rem));
 }
 
 /* The angel stands in the right third of the page, full height, while the

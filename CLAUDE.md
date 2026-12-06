@@ -58,6 +58,17 @@ npm run verify    # unit tests, build, and every release check
   `dist/` is the artifact. A root-level CNAME never reaches the published site.
 - `vite.config.js` base must stay `/`. A project subpath 404s every asset and the
   page renders blank.
+- **Every built page carries a Content-Security-Policy**, as a meta tag, because
+  Pages cannot set headers. `vite.config.js` adds it at build time only, so the
+  dev server is left alone, and `build-pages.js` copies the head into every
+  shell. Scripts are `'self'` plus one hash: the 404's single
+  inline line, which lives in `NOT_HERE_SCRIPT` in `vite.config.js` and is
+  imported by `build-pages.js`, so the line and its hash cannot drift apart.
+  Edit that line anywhere else and the 404 stops knowing it is a 404. Inline
+  styles stay allowed, because Vue binds them. `frame-ancestors` cannot be set
+  from a meta tag and is not attempted. `verify` fails a page without it.
+- Every workflow checks out with `persist-credentials: false`; none of them
+  pushes, so none of them needs the token left on disk.
 - A failed build does not deploy, so the live site survives a bad push. **But check
   the rendered page in a browser, not just the Actions status** — the multi-line
   emphasis bug passed the build and was only visible on screen.
@@ -84,12 +95,17 @@ src/components/
   SpecimenCollage.vue             the folio: sheets, imagery, returned title
   SpecimenVocabulary.vue          a poem's four words, in the margin
   FooterNav.vue                   the dark band
+  HorizonBand.vue                 the landscape every page ends on
 src/collage-studies.js            which found material sits under which poem
 src/specimen-vocabulary.js        the curated four words per poem
+src/horizons.js                   which landscape ends which page, and where its horizon sits
 src/style.css                     design tokens only
 scripts/prepare-plate.js          a found photograph -> a plate, in the house treatment
+scripts/prepare-horizon.js        a found landscape -> a horizon, in the house treatment
+scripts/prepare-fades.js          the masks a horizon's sky can give out through
 scripts/verify-site.js            production checks; `npm run verify`
 public/collage/                   collage imagery, with sources and rights
+public/horizons/                  the horizons, with sources and rights
 ```
 
 `src/poems.json` and `dist/` are generated and gitignored. Do not edit or commit them.
@@ -651,6 +667,88 @@ a click, and does not navigate.
   a second and lets go as slowly. Hover only, so a tap does not leave a phone's plate
   stuck at its darkest. These rules sit after the composition rules and before the
   handling ones, so pressing still overrules hovering.
+
+## The horizons
+
+Every page ends on a landscape. `HorizonBand.vue` sits directly above the
+footer, full bleed, and the paper above it becomes sky: the photograph is
+**multiplied** into the bone ground, so its pale sky simply is the paper, and
+its top is dissolved by a mask so there is no edge where the page stops and the
+picture starts. Its foot is not dissolved. The ground runs straight into the
+dark band and is cut there, the one hard line on the page and the only place a
+picture admits to being one. In dark mode the bands trade places, so the
+photograph is printed as **its own negative** (`invert(1)`, screen-blended):
+the sky goes dark into the dark paper and the ground comes up pale into the
+pale band. That is the house rule about dark mode made literal, not an
+exception to it.
+
+The library is a stand-in: twenty-seven public-domain landscapes from
+Wikimedia Commons — Adams's National Parks series, Le Gray's seas, Steichen,
+Watkins, O'Sullivan — holding the place of the poet's own photographs.
+Sources, rights and crops are in `public/horizons/README.md`, and `verify`
+fails a file that is not recorded there.
+
+- **Prepare a horizon with the script.**
+  `node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate]`
+  crops, greys, softens and stretches onto 16-246, so five photographers and a
+  century of fading read as one roll of film. Crop to a band about 2.2 to 1
+  around the horizon. `verify` checks width (1600 at least), shape, that the
+  tones reach the house black and white, and weight (under 400 kB).
+- **`line` is where the horizon is in the file**, as a share of its height.
+  A cover-fitted band shows a thin slice of the file on a laptop and nearly all
+  of it on a phone, so a fixed `object-position` put the horizon in a
+  different place at every width — on a wide screen it landed in the masked
+  top and the band came out blank paper. `place()` works out the slice that
+  puts `line` at `LINE_AT` (0.64) of the band from the size the image is
+  really drawn at, and redoes it on resize. A new horizon needs its line
+  measured by eye; get it wrong and the ground floats or the sky is cut.
+- **A poem's horizon is its own and never changes**, like its plate. Chosen,
+  not dealt, and by the folio's rule: nothing that names the poem's objects
+  back to it. A test and `verify` both fail if a poem has none or two poems
+  share one. **The opening and the index draw one at random per visit** — the
+  name page's licence, because neither is a poem. The 404 has the one horizon
+  no poem has, a lake with a cone of rock and nobody fishing, and since that
+  page has no footer its land runs off the bottom of the screen.
+- **It develops once.** The print comes up out of the paper over about three
+  seconds the first time it is on screen and image and viewport have both
+  arrived, and stays developed. As the band crosses the screen the photograph
+  rises a few percent inside it (`animation-timeline: view()`, so no script and
+  nothing where a browser cannot do it). A resting mouse turns the view a degree
+  along the line and brings the print up a little — fine pointers only,
+  so a tap never leaves a phone's horizon stuck. Reduced motion has none of it:
+  the print is simply there. Print drops the band.
+- One grain tile, generated, lies over every horizon at `soft-light`, over the
+  paper round the photograph too, so the grain does not stop where it does.
+- **A sky does not always fade smoothly.** A gradient on its own looked too
+  clean on every page, a screen effect laid over a photograph rather than
+  something that happened to a print. Each horizon names a `fade`, fixed to
+  it: `grain` (the sky breaks up into silver grain at the gradient's own
+  density — a test reads the stops out of `HorizonBand.vue` and holds the
+  generator to them), `brush` (a dry-brushed emulsion edge, streaks kept
+  close to it), `steps` (a test strip, five exposures, each edge a hair off
+  level) or `smooth`. Ten, six, three and eight. Grain went to Adams's
+  skies, brush to the wet-plate and pictorialist prints, steps to three of Le
+  Gray's seas, smooth to the calm lakes and ranges. The masks come from
+  `scripts/prepare-fades.js`, seeded, so rerunning it changes nothing.
+  **Two lessons from looking.** Grain clumped any coarser than a pixel or two
+  reads as spattered paint, and a hard threshold makes every particle a dot;
+  and brush streaks allowed to run down the band cross what the photograph
+  is of and read as a video glitch. Grain and brush tile across the band and
+  wrap at their sides, each horizon starting at its own offset (`shift`, from
+  its name); a test strip's edges are tilted, which cannot tile, so it is
+  stretched.
+- The strength of all of it is five tokens in `style.css`: `--horizon-blend`,
+  `--horizon-filter`, `--horizon-ink` (0.6 light, 0.42 dark), `--horizon-ink-held`
+  (what a resting pointer brings it up to, 0.74 and 0.54) and `--horizon-grain`.
+  It shipped at 0.78 and 0.58 and the poet asked for subtler. The dark values are
+  lower because a negative's pale ground against a pale band is louder than a
+  dark ground against a dark one; Merced, whose dark pines invert to pale, is
+  still the loudest of the set at night.
+- On the opening the band overlaps the space under the name, and the name sits
+  over it (`z-index`), so the land is in view on a laptop without scrolling.
+  On the 404, `main` is `flex: 1 1 0px`, not `flex: 1`: a percentage basis in a
+  column whose height is only a minimum falls back to the canvas's own height
+  and pushed the horizon off the screen.
 
 ## Unpublished poems
 

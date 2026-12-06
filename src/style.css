@@ -165,6 +165,17 @@
   --i-rust:  112, 49, 36;
   --i-navy:  45, 63, 120;
 
+  /* The horizon at the foot of every page (HorizonBand.vue). Not colours, but
+     they turn over with the theme the way the colours do, so they live here:
+     on paper the print is multiplied in, so its pale sky is the paper; in dark
+     mode it is printed as its own negative and screened in, so the sky goes
+     dark into the dark ground and the land comes up pale into the pale band. */
+  --horizon-blend:     multiply;
+  --horizon-filter:    contrast(0.86);
+  --horizon-ink:       0.6;
+  --horizon-ink-held:  0.74;
+  --horizon-grain:     0.45;
+
   --f-display: 'Sorts Mill Goudy', 'Hoefler Text', Garamond, Georgia, serif;
   --f-verse:   'Spectral', 'Iowan Old Style', Georgia, serif;
   --f-cat:     'Sligoil Micro', ui-monospace, Menlo, Consolas, monospace;
@@ -191,6 +202,12 @@
     --i-green: 122, 176, 142;
     --i-rust:  184, 103, 78;
     --i-navy:  112, 134, 202;
+
+    --horizon-blend:     screen;
+    --horizon-filter:    invert(1) contrast(0.86);
+    --horizon-ink:       0.42;
+    --horizon-ink-held:  0.54;
+    --horizon-grain:     0.32;
   }
 }
 
@@ -214,6 +231,12 @@
   --i-green: 122, 176, 142;
   --i-rust:  184, 103, 78;
   --i-navy:  112, 134, 202;
+
+  --horizon-blend:     screen;
+  --horizon-filter:    invert(1) contrast(0.86);
+  --horizon-ink:       0.42;
+  --horizon-ink-held:  0.54;
+  --horizon-grain:     0.32;
 }
 
 /* ---------------- reset ---------------- */

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { ghost, rngFor } from '../src/asemic.js';
 import { normalizeWords, specimenVocabulary } from '../src/specimen-vocabulary.js';
 import studies from '../src/collage-studies.js';
+import { FADES, HORIZONS, poemHorizons } from '../src/horizons.js';
 import sharp from 'sharp';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -345,6 +346,79 @@ for (const [asset, file] of plates) {
   check(deviation < 45, `${asset}: contrast of ${deviation.toFixed(0)} will shout against the rest.`);
 }
 
+/**
+ * The horizons, held to the standard prepare-horizon.js writes them to.
+ *
+ * Every poem ends on one, so a poem without a horizon is a page that ends on
+ * bare paper while the other twenty-five end on land. A missing file is the
+ * same fault the plates had: nothing fails until a reader sees the gap.
+ */
+const horizonFiles = new Map(
+  Object.keys(HORIZONS).map(name => [name, path.join(root, 'public/horizons', `${name}.webp`)])
+);
+const horizonUsers = new Map();
+for (const poem of poems) {
+  const name = poemHorizons[poem.path];
+  check(Boolean(name), `${poem.slug}: no horizon. Give it one in src/horizons.js.`);
+  if (!name) continue;
+  check(Boolean(HORIZONS[name]), `${poem.slug}: horizon ${name} is not in the library.`);
+  if (horizonUsers.has(name)) {
+    failures.push(`${poem.slug}: horizon ${name} already ends ${horizonUsers.get(name)}; a poem's horizon is its own.`);
+  }
+  horizonUsers.set(name, poem.slug);
+}
+
+const horizonNotes = fs.readFileSync(path.join(root, 'public/horizons/README.md'), 'utf8');
+for (const [name, file] of horizonFiles) {
+  const line = HORIZONS[name].line;
+  check(typeof line === 'number' && line > 0 && line < 1, `${name}: its horizon line must be a share of the height, between 0 and 1.`);
+  const fade = HORIZONS[name].fade;
+  check(FADES.includes(fade), `${name}: fade ${fade} is not one of ${FADES.join(', ')}.`);
+  if (fade && fade !== 'smooth') {
+    check(fs.existsSync(path.join(root, 'public/horizons/fades', `${fade}.webp`)), `${name}: /horizons/fades/${fade}.webp is missing. Run node scripts/prepare-fades.js.`);
+  }
+  check(horizonNotes.includes(`\`${name}.webp\``), `${name}: not recorded in public/horizons/README.md — every horizon carries its source and rights.`);
+  check(fs.existsSync(file), `${name}: /horizons/${name}.webp is missing.`);
+  if (!fs.existsSync(file)) continue;
+
+  const { data, info } = await sharp(file).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const histogram = new Uint32Array(256);
+  for (let i = 0; i < info.width * info.height; i++) histogram[data[i * info.channels]]++;
+  const total = info.width * info.height;
+  const at = share => {
+    let seen = 0;
+    for (let value = 0; value < 256; value++) {
+      seen += histogram[value];
+      if (seen >= total * share) return value;
+    }
+    return 255;
+  };
+  const kb = fs.statSync(file).size / 1024;
+
+  check(info.width >= 1600, `${name}: ${info.width}px wide; a horizon runs the width of a laptop and needs at least 1600.`);
+  check(info.width / info.height > 1.5, `${name}: ${info.width}×${info.height} is not a band. Crop it around the horizon, about 2.2 to 1.`);
+  // The stretch prepare-horizon.js applies pins the 0.4% and 99.6% points to
+  // the house black and white (16 and 246), so those two points are read
+  // rather than the 1% and 99%: a nocturne whose only light is a moon has a
+  // 99th percentile of 189 and is still a finished print. Every prepared file
+  // lands at 13-19 and 245-248; the raw downloads ran from 0 to 59 and from
+  // 140 to 251. A file outside the band has not been through the script.
+  const black = at(0.004);
+  const white = at(0.996);
+  check(black >= 10 && black <= 24, `${name}: its black point is ${black}, not the house 16. Put it through scripts/prepare-horizon.js.`);
+  check(white >= 240 && white <= 250, `${name}: its white point is ${white}, not the house 246. Put it through scripts/prepare-horizon.js.`);
+  check(kb < 400, `${name}: ${kb.toFixed(0)} kB. Every page loads one; keep it under 400.`);
+}
+
+// The policy travels in a meta tag (Pages cannot set headers), so a page
+// generated without it is a page without it.
+for (const page of ['index.html', '404.html', 'poems/index.html', ...poems.map(poem => `poem/${poem.path}/index.html`)]) {
+  const file = path.join(dist, page);
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, 'utf8');
+  check(/<meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self'/.test(html), `${page}: no Content-Security-Policy.`);
+}
+
 const robotsPath = path.join(dist, 'robots.txt');
 check(fs.existsSync(robotsPath), 'robots.txt is missing.');
 if (fs.existsSync(robotsPath)) {
@@ -358,4 +432,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Verified ${poems.length} poems, ${plates.size} plates, social previews, static reading copies, metadata, URLs, and signatures.`);
+console.log(`Verified ${poems.length} poems, ${plates.size} plates, ${horizonFiles.size} horizons, social previews, static reading copies, metadata, URLs, signatures, and the content security policy.`);

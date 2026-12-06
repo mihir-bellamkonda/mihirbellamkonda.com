@@ -124,7 +124,11 @@
       </div>
     </main>
 
-    <div class="rest"></div>
+    <!-- The space after the poem used to be empty paper. It is still paper at
+         the top, and further down it becomes this poem's horizon, which the
+         footer's band then cuts off as ground. -->
+    <HorizonBand v-if="horizon" class="page-horizon" :horizon="horizon" />
+    <div v-else class="rest"></div>
     <FooterNav :prev="prev" :next="next" :position="pad(index) + ' / ' + pad(total)" :on-go="onGo" />
   </div>
 </template>
@@ -136,7 +140,9 @@ import AsemicMarks from './AsemicMarks.vue';
 import AsemicTitle from './AsemicTitle.vue';
 import SpecimenCollage from './SpecimenCollage.vue';
 import SpecimenVocabulary from './SpecimenVocabulary.vue';
+import HorizonBand from './HorizonBand.vue';
 import { studyFor } from '../collage-studies.js';
+import { horizonForPoem } from '../horizons.js';
 import { needsArrowHint } from '../arrow-hint.js';
 import { prefersReducedMotion } from '../motion.js';
 
@@ -347,6 +353,9 @@ const year = computed(() => {
 
 // Every poem carries a study now, so the collage is the illegible column.
 const hasSpecimen = computed(() => Boolean(studyFor(props.poem?.path)));
+
+// Its own, fixed to it like the plate is. See horizons.js.
+const horizon = computed(() => horizonForPoem(props.poem?.path));
 
 // Prefer the structured stanzas from the build script; fall back to splitting
 // the raw markdown so an older poems.json still renders.
@@ -663,6 +672,13 @@ const stanzas = computed(() => {
   height: clamp(10rem, 34vh, 20rem);
 }
 
+/* A little taller than the rest it replaces: the top third of it is still
+   empty paper on the way to becoming sky. */
+.page-horizon {
+  --horizon-height: clamp(12rem, 40vh, 23rem);
+  margin-top: clamp(2rem, 6vh, 4rem);
+}
+
 @media (max-width: 860px) {
   /* There is no left margin at this width — the meta block is in the reading
      flow, above the verse — so the four words were reading as a heading
@@ -696,6 +712,11 @@ const stanzas = computed(() => {
 
   .rest {
     height: clamp(6rem, 20vh, 12rem);
+  }
+
+  .page-horizon {
+    --horizon-height: clamp(10rem, 30vh, 15rem);
+    margin-top: clamp(1.5rem, 4vh, 2.5rem);
   }
 }
 

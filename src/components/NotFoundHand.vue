@@ -23,14 +23,22 @@
       <a href="/poems/">the index</a>
       <a href="/">the opening</a>
     </p>
+
+    <!-- This page has no footer, so nothing cuts its ground: the land runs
+         off the bottom of the screen instead. -->
+    <HorizonBand class="nothere-horizon" :horizon="horizon" />
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import AsemicMarks from './AsemicMarks.vue';
+import HorizonBand from './HorizonBand.vue';
 import poems from '../poems.json';
 import { prefersReducedMotion } from '../motion.js';
+import { horizonNotHere } from '../horizons.js';
+
+const horizon = horizonNotHere();
 
 /**
  * The page that is not here, writing itself.
@@ -125,8 +133,12 @@ onUnmounted(() => {
   border-bottom-color: var(--accent);
 }
 
+/* A zero basis in pixels, not `flex: 1`'s 0%: in a column whose height is
+   only a minimum, a percentage basis falls back to the content, and the
+   content is a canvas already sized to the last layout — so the field kept
+   whatever height it was first given and pushed the horizon off the screen. */
 main {
-  flex: 1;
+  flex: 1 1 0px;
   min-height: 0;
   display: flex;
 }
@@ -163,6 +175,14 @@ main:focus {
 .ways a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+/* Full bleed, and down to the very bottom of the screen: the page's own
+   padding is given back on three sides. Short, because the writing above it
+   is the page. */
+.nothere-horizon {
+  --horizon-height: clamp(7rem, 18vh, 11rem);
+  margin: clamp(1.5rem, 4vh, 2.5rem) calc(-1 * clamp(1.25rem, 5vw, 4.5rem)) calc(-1 * clamp(2rem, 5vw, 3.5rem));
 }
 
 @media (pointer: coarse) {

@@ -20,6 +20,8 @@ jobs:
       SITE_URL: https://mihirbellamkonda.com
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

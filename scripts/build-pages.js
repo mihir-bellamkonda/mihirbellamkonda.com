@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { NOT_HERE_SCRIPT } from '../vite.config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
@@ -281,7 +282,7 @@ notHere = setMeta(notHere, 'property="og:description"', 'That page is not on thi
 notHere = notHere.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, '<meta name="robots" content="noindex">');
 notHere = notHere.replace(
   '<div id="app"></div>',
-  `${staticNotHere()}\n  <div id="app"></div>\n  <script>window.__notHere = true;<\/script>`
+  `${staticNotHere()}\n  <div id="app"></div>\n  <script>${NOT_HERE_SCRIPT}<\/script>`
 );
 fs.writeFileSync(path.join(dist, '404.html'), notHere);
 

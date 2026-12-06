@@ -102,7 +102,6 @@ src/horizons.js                   which landscape ends which page, and where its
 src/style.css                     design tokens only
 scripts/prepare-plate.js          a found photograph -> a plate, in the house treatment
 scripts/prepare-horizon.js        a found landscape -> a horizon, in the house treatment
-scripts/prepare-fades.js          the masks a horizon's sky can give out through
 scripts/verify-site.js            production checks; `npm run verify`
 public/collage/                   collage imagery, with sources and rights
 public/horizons/                  the horizons, with sources and rights
@@ -719,24 +718,14 @@ fails a file that is not recorded there.
   the print is simply there. Print drops the band.
 - One grain tile, generated, lies over every horizon at `soft-light`, over the
   paper round the photograph too, so the grain does not stop where it does.
-- **A sky does not always fade smoothly.** A gradient on its own looked too
-  clean on every page, a screen effect laid over a photograph rather than
-  something that happened to a print. Each horizon names a `fade`, fixed to
-  it: `grain` (the sky breaks up into silver grain at the gradient's own
-  density — a test reads the stops out of `HorizonBand.vue` and holds the
-  generator to them), `brush` (a dry-brushed emulsion edge, streaks kept
-  close to it), `steps` (a test strip, five exposures, each edge a hair off
-  level) or `smooth`. Ten, six, three and eight. Grain went to Adams's
-  skies, brush to the wet-plate and pictorialist prints, steps to three of Le
-  Gray's seas, smooth to the calm lakes and ranges. The masks come from
-  `scripts/prepare-fades.js`, seeded, so rerunning it changes nothing.
-  **Two lessons from looking.** Grain clumped any coarser than a pixel or two
-  reads as spattered paint, and a hard threshold makes every particle a dot;
-  and brush streaks allowed to run down the band cross what the photograph
-  is of and read as a video glitch. Grain and brush tile across the band and
-  wrap at their sides, each horizon starting at its own offset (`shift`, from
-  its name); a test strip's edges are tilted, which cannot tile, so it is
-  stretched.
+- **Do not add an effect to the fade.** In December 2026, answering the poet's
+  note that the gradient looked too smooth, the fade was given textured
+  variants, fixed per horizon: the sky broken into grain, a dry-brushed edge,
+  the steps of a test strip. They went live and were taken out the same day:
+  the poet called the grain an awful scatter and the whole round a step back.
+  Each was an effect laid over the photograph, which is the gimmick the
+  horizons were designed to avoid. A change to how a sky gives out should come
+  from the photograph and the paper, not from a texture on top of them.
 - The strength of all of it is five tokens in `style.css`: `--horizon-blend`,
   `--horizon-filter`, `--horizon-ink` (0.6 light, 0.42 dark), `--horizon-ink-held`
   (what a resting pointer brings it up to, 0.74 and 0.54) and `--horizon-grain`.

@@ -22,13 +22,6 @@ paper, its top dissolved by a mask, and in dark mode printed as its own
 negative. A grain tile, `grain.webp`, lies over every one of them: 180 pixels
 of gaussian noise, generated rather than found, so it has no source.
 
-The masks in `fades/` — `grain.webp`, `brush.webp`, `steps.webp` — are how
-a horizon's sky gives out into the paper when it is not the plain gradient:
-broken into silver grain, ended on a dry-brushed edge, or come down in the
-steps of a test strip. They are drawn by `scripts/prepare-fades.js` from a
-fixed seed, black with the fade in alpha, and have no source either. Which
-horizon fades which way is in `src/horizons.js`.
-
 Chosen for tone before subject, the way the collage was. A long calm sky, a
 line, ground that reaches the bottom edge. Nothing captioned, and nothing that
 illustrates the poem it ends by naming its objects back to it.

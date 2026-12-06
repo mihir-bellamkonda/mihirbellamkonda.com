@@ -23,47 +23,35 @@
  * a phone sees nearly all of it, and HorizonBand.vue puts the line at the
  * same height in the band either way, so the sky always has room to dissolve
  * above it and the ground always reaches the footer below.
- *
- * `fade` is how its sky gives out into the paper, and like the horizon it
- * belongs to the photograph and does not change. A gradient alone is too
- * clean, a screen effect rather than something that happened to a print, so
- * most of them come apart some other way (scripts/prepare-fades.js makes the
- * masks): Adams's skies break up into grain, the way a thin exposure does; the
- * wet-plate and pictorialist prints — Watkins, O'Sullivan, Steichen, two of
- * Le Gray's — end on a hand-brushed edge, and so does Adams's corn field in
- * the rain; three more of Le Gray's seas fade in the steps of a test strip,
- * since he was a printer before anything else; and
- * the calm Adams lakes and ranges keep the plain gradient, which is still
- * right where there is nothing in the sky to break up.
  */
 export const HORIZONS = {
-  'steam-cove':       { line: 0.78, fade: 'grain' },
-  'white-pass':       { line: 0.60, fade: 'grain' },
-  'rain-field':       { line: 0.12, fade: 'brush' },
-  'firehole':         { line: 0.28, fade: 'grain' },
-  'geyser-pool':      { line: 0.40, fade: 'grain' },
-  'canyon-rim':       { line: 0.10, fade: 'grain' },
-  'teton-lake':       { line: 0.58, fade: 'smooth' },
-  'glacier-cloud':    { line: 0.85, fade: 'smooth' },
-  'barren-range':     { line: 0.45, fade: 'grain' },
-  'owens-valley':     { line: 0.32, fade: 'smooth' },
-  'rac-lake':         { line: 0.50, fade: 'smooth' },
-  'st-marys':         { line: 0.88, fade: 'smooth' },
-  'signal-mountain':  { line: 0.66, fade: 'smooth' },
-  'fishing-cone':     { line: 0.10, fade: 'grain' },
-  'snake-river':      { line: 0.50, fade: 'grain' },
-  'two-medicine':     { line: 0.82, fade: 'smooth' },
-  'mount-sheridan':   { line: 0.76, fade: 'smooth' },
-  'overflow':         { line: 0.14, fade: 'grain' },
-  'jackson-lake':     { line: 0.42, fade: 'grain' },
-  'great-wave':       { line: 0.42, fade: 'brush' },
-  'brig':             { line: 0.58, fade: 'brush' },
-  'merced':           { line: 0.50, fade: 'brush' },
-  'pond-moonlight':   { line: 0.32, fade: 'brush' },
-  'sun-normandy':     { line: 0.62, fade: 'steps' },
-  'mediterranean':    { line: 0.63, fade: 'steps' },
-  'solar-ocean':      { line: 0.62, fade: 'steps' },
-  'shoshone':         { line: 0.30, fade: 'brush' }
+  'steam-cove':       { line: 0.78 },
+  'white-pass':       { line: 0.60 },
+  'rain-field':       { line: 0.12 },
+  'firehole':         { line: 0.28 },
+  'geyser-pool':      { line: 0.40 },
+  'canyon-rim':       { line: 0.10 },
+  'teton-lake':       { line: 0.58 },
+  'glacier-cloud':    { line: 0.85 },
+  'barren-range':     { line: 0.45 },
+  'owens-valley':     { line: 0.32 },
+  'rac-lake':         { line: 0.50 },
+  'st-marys':         { line: 0.88 },
+  'signal-mountain':  { line: 0.66 },
+  'fishing-cone':     { line: 0.10 },
+  'snake-river':      { line: 0.50 },
+  'two-medicine':     { line: 0.82 },
+  'mount-sheridan':   { line: 0.76 },
+  'overflow':         { line: 0.14 },
+  'jackson-lake':     { line: 0.42 },
+  'great-wave':       { line: 0.42 },
+  'brig':             { line: 0.58 },
+  'merced':           { line: 0.50 },
+  'pond-moonlight':   { line: 0.32 },
+  'sun-normandy':     { line: 0.62 },
+  'mediterranean':    { line: 0.63 },
+  'solar-ocean':      { line: 0.62 },
+  'shoshone':         { line: 0.30 }
 };
 
 const POEMS = {
@@ -99,20 +87,9 @@ const POEMS = {
 // nothing on it but a cone of rock, and nobody fishing.
 const NOT_HERE = 'fishing-cone';
 
-export const FADES = ['smooth', 'grain', 'brush', 'steps'];
-
-// Where a repeating fade starts across the band, so two horizons that share
-// one do not come apart in the same pattern. Fixed per name, like the rest.
-function shift(name) {
-  let hash = 2166136261;
-  for (const char of name) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
-  return (hash >>> 0) % 900;
-}
-
 function entry(name) {
   const horizon = HORIZONS[name];
-  if (!horizon) return null;
-  return { name, src: `/horizons/${name}.webp`, line: horizon.line, fade: horizon.fade || 'smooth', shift: shift(name) };
+  return horizon ? { name, src: `/horizons/${name}.webp`, line: horizon.line } : null;
 }
 
 export function horizonForPoem(path) {

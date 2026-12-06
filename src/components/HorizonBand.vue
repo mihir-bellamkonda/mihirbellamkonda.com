@@ -8,8 +8,7 @@
     class="horizon"
     :class="{ 'is-exposed': exposed }"
     :data-horizon="horizon.name"
-    :data-fade="horizon.fade"
-    :style="{ '--seat': seat, '--drift': drift, '--fade-shift': `${horizon.shift || 0}px` }"
+    :style="{ '--seat': seat, '--drift': drift }"
     aria-hidden="true"
     @pointermove="look"
     @pointerleave="drift = 0"
@@ -189,42 +188,6 @@ onBeforeUnmount(() => {
 
 .horizon.is-exposed img {
   opacity: var(--horizon-ink);
-}
-
-/* How the sky gives out, when it is not the plain gradient above: a mask
-   made by scripts/prepare-fades.js, black with the fade in its alpha.
-   Grain and brush are tiles that wrap at their sides, scaled to the band's
-   height and repeated across it, each horizon starting at its own place in
-   the tile; a test strip's edges are tilted, which no tile can repeat, so it
-   is stretched to the band instead. Until a mask arrives the band is masked
-   out entirely, which costs nothing: the print has not developed yet. */
-.horizon[data-fade='grain'] {
-  -webkit-mask-image: url('/horizons/fades/grain.webp');
-  mask-image: url('/horizons/fades/grain.webp');
-}
-
-.horizon[data-fade='brush'] {
-  -webkit-mask-image: url('/horizons/fades/brush.webp');
-  mask-image: url('/horizons/fades/brush.webp');
-}
-
-.horizon[data-fade='grain'],
-.horizon[data-fade='brush'] {
-  -webkit-mask-size: auto 100%;
-  mask-size: auto 100%;
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-  -webkit-mask-position: calc(var(--fade-shift, 0px) * -1) 0;
-  mask-position: calc(var(--fade-shift, 0px) * -1) 0;
-}
-
-.horizon[data-fade='steps'] {
-  -webkit-mask-image: url('/horizons/fades/steps.webp');
-  mask-image: url('/horizons/fades/steps.webp');
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
 }
 
 /* Pressure, as on the plates: a resting pointer brings the print up a

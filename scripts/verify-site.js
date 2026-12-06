@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 import { ghost, rngFor } from '../src/asemic.js';
 import { normalizeWords, specimenVocabulary } from '../src/specimen-vocabulary.js';
 import studies from '../src/collage-studies.js';
-import { FADES, HORIZONS, poemHorizons } from '../src/horizons.js';
+import { HORIZONS, poemHorizons } from '../src/horizons.js';
 import sharp from 'sharp';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -372,11 +372,6 @@ const horizonNotes = fs.readFileSync(path.join(root, 'public/horizons/README.md'
 for (const [name, file] of horizonFiles) {
   const line = HORIZONS[name].line;
   check(typeof line === 'number' && line > 0 && line < 1, `${name}: its horizon line must be a share of the height, between 0 and 1.`);
-  const fade = HORIZONS[name].fade;
-  check(FADES.includes(fade), `${name}: fade ${fade} is not one of ${FADES.join(', ')}.`);
-  if (fade && fade !== 'smooth') {
-    check(fs.existsSync(path.join(root, 'public/horizons/fades', `${fade}.webp`)), `${name}: /horizons/fades/${fade}.webp is missing. Run node scripts/prepare-fades.js.`);
-  }
   check(horizonNotes.includes(`\`${name}.webp\``), `${name}: not recorded in public/horizons/README.md — every horizon carries its source and rights.`);
   check(fs.existsSync(file), `${name}: /horizons/${name}.webp is missing.`);
   if (!fs.existsSync(file)) continue;

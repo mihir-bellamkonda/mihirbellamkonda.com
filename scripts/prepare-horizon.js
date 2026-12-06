@@ -11,7 +11,7 @@
  * black point and white point as every other horizon, so twenty-eight
  * photographs taken across ninety years read as one roll of film.
  *
- *   node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate]
+ *   node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]
  *
  *   --crop l,t,w,h   the rectangle to keep, in source pixels. Take the band
  *                    around the horizon itself — sky above, ground below — at
@@ -19,6 +19,9 @@
  *                    never more of its width, so whatever the band is about
  *                    has to be near the horizon line.
  *   --negate         for a negative
+ *   --lift <line>    lift a clear sky to the paper (see liftSky below), with
+ *                    the horizon line as src/horizons.js records it. Only for
+ *                    a horizon marked `paper` there.
  *
  * The result lands in public/horizons/<name>.webp. `npm run verify` checks
  * every horizon src/horizons.js names against the same standard this writes.
@@ -89,18 +92,80 @@ export async function prepareHorizon(source, destination, options = {}) {
     out[i] = Math.max(0, Math.min(255, Math.round(HORIZON_BLACK + (grey[i] - low) * scale)));
   }
 
+  const sky = typeof options.lift === 'number' ? liftSky(out, width, height, options.lift) : null;
+
   await sharp(out, { raw: { width, height, channels: 1 } })
     .webp({ quality: 64, smartSubsample: true })
     .toFile(destination);
 
-  return { width, height, low, high };
+  return { width, height, low, high, sky };
+}
+
+const smoothstep = (from, to, x) => {
+  const t = Math.max(0, Math.min(1, (x - from) / (to - from)));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Lift a clear sky to the paper, in place.
+ *
+ * A horizon is multiplied into the paper, so wherever the photograph is white
+ * the page shows through untouched. Most of these skies are not white. They
+ * are the grey of an overcast day or of Adams's red filter, and in the band
+ * they lay a level wash of mist over the paper, and the mountains stand in
+ * that wash rather than against the page. Lifting the sky's own tone to white
+ * takes the wash away, so the land meets the paper and its edge is the only
+ * line there is.
+ *
+ * Only the highlights move, and darks are held, so a ridge or a tree line
+ * keeps its silhouette while the sky behind it goes. The lift is at full
+ * strength down to just above the horizon and reaches nothing at the line or
+ * below it, so the water and the ground keep the tone they were printed with.
+ *
+ * It suits a clear or pale sky over land, and nothing else. A sky that is
+ * cloud breaks up as it lifts: the pale parts go to paper and the dark parts
+ * are left standing as smudges. A summit of snow against a grey sky goes the
+ * same way as the sky does and is lost. Which horizons take it is chosen by
+ * eye and recorded as `paper` in src/horizons.js; the others keep their sky
+ * and the long dissolve in HorizonBand.vue.
+ *
+ * `line` is the horizon line, as a share of the height, exactly as
+ * src/horizons.js records it. Returns the sky tone that was lifted to white.
+ */
+export function liftSky(grey, width, height, line) {
+  // The sky's tone, read above the line: the 35th percentile, because what
+  // has to reach the paper is most of the sky rather than its brightest
+  // cloud. Never below 150, or a range of mountains standing in the sky would
+  // be read as sky and bleached with it.
+  const samples = [];
+  const skyRows = Math.max(1, Math.floor(height * Math.max(0.03, line - 0.04)));
+  for (let y = 0; y < skyRows; y++) {
+    for (let x = 0; x < width; x += 3) samples.push(grey[y * width + x]);
+  }
+  samples.sort((a, b) => a - b);
+  const sky = Math.max(150, samples[Math.floor(samples.length * 0.35)] ?? 200);
+
+  for (let y = 0; y < height; y++) {
+    const t = y / Math.max(1, height - 1);
+    const strength = 1 - smoothstep(line - 0.14, line - 0.01, t);
+    if (strength <= 0) continue;
+    const white = 255 - strength * (255 - sky);
+    for (let x = 0; x < width; x++) {
+      const i = y * width + x;
+      const value = grey[i];
+      const lifted = Math.min(255, value * 255 / white);
+      const held = smoothstep(35, 150, value);
+      grey[i] = Math.round(value + (lifted - value) * held);
+    }
+  }
+  return sky;
 }
 
 // See prepare-plate.js: a raw file:// comparison fails on a path with a space.
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [source, name, ...rest] = process.argv.slice(2);
   if (!source || !name) {
-    console.error('usage: node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate]');
+    console.error('usage: node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]');
     process.exit(1);
   }
 
@@ -110,6 +175,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const [left, top, width, height] = rest[++i].split(',').map(Number);
       options.crop = { left, top, width, height };
     } else if (rest[i] === '--negate') options.negate = true;
+    else if (rest[i] === '--lift') options.lift = Number(rest[++i]);
+  }
+  if ('lift' in options && !(options.lift > 0 && options.lift < 1)) {
+    console.error('--lift takes the horizon line, a share of the height between 0 and 1');
+    process.exit(1);
   }
 
   const folder = path.join(root, 'public/horizons');
@@ -119,5 +189,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const size = (fs.statSync(destination).size / 1024).toFixed(0);
   console.log(`${path.relative(root, destination)} — ${result.width}×${result.height}, ${size} kB`);
   console.log(`  stretched ${result.low}–${result.high} onto ${HORIZON_BLACK}–${HORIZON_WHITE}`);
+  if (result.sky !== null) console.log(`  sky lifted from ${result.sky} to the paper`);
   console.log(`  record where it came from and what was cropped away in public/horizons/README.md`);
 }

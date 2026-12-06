@@ -172,6 +172,7 @@
      dark into the dark ground and the land comes up pale into the pale band. */
   --horizon-blend:     multiply;
   --horizon-filter:    contrast(0.86);
+  --horizon-filter-paper: none;
   --horizon-ink:       0.6;
   --horizon-ink-held:  0.74;
   --horizon-grain:     0.45;
@@ -205,6 +206,7 @@
 
     --horizon-blend:     screen;
     --horizon-filter:    invert(1) contrast(0.86);
+    --horizon-filter-paper: invert(1);
     --horizon-ink:       0.42;
     --horizon-ink-held:  0.54;
     --horizon-grain:     0.32;
@@ -234,6 +236,7 @@
 
   --horizon-blend:     screen;
   --horizon-filter:    invert(1) contrast(0.86);
+  --horizon-filter-paper: invert(1);
   --horizon-ink:       0.42;
   --horizon-ink-held:  0.54;
   --horizon-grain:     0.32;

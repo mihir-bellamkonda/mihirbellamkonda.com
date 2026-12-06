@@ -17,6 +17,16 @@ that, and `npm run verify` checks the result: the file exists, is wide enough
 to cross a laptop, is a band rather than a frame, reaches the house black and
 white, and is under 400 kB.
 
+Nine of them go one step further. Where the land rises into a clear, pale
+sky, the sky is lifted to white (`--lift`, with the horizon line), so the page
+shows through it and the ridge meets the paper directly; darks are held and
+nothing at or below the line moves. Those are marked `paper` in
+`src/horizons.js`, and their entries below say so. A sky of cloud, storm, sea
+or night is not lifted, because its darker clouds would be left standing on
+bare paper as smudges; nor is a snow summit against grey, which would go with
+the sky, nor a tree with light through its branches, whose gaps would go to
+paper as flecks.
+
 The site, not the file, does the rest. Each horizon is multiplied into the
 paper, its top dissolved by a mask, and in dark mode printed as its own
 negative. A grain tile, `grain.webp`, lies over every one of them: 180 pixels
@@ -53,13 +63,13 @@ federal government is public domain in the United States.
 - `rain-field.webp` — Ansel Adams, Corn Field, Indian Farm near Tuba City, Arizona, in Rain, 1941.
   U.S. National Archives, NARA 519987, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Corn_Field,_Indian_Farm_near_Tuba_City,_Arizona,_in_Rain,_1941.%22,_1941_-_NARA_-_519987.jpg
-  From the 2000x1589 file, cropped to 0,0,2000×906; 2000x906, 157 kB. Horizon line at 0.12.
+  From the 2000x1589 file, cropped to 0,0,2000×906; 2000x906, 157 kB. Horizon line at 0.12. Sky lifted to the paper (`--lift 0.12`).
   Ends *Love Outside Poems*.
 
 - `firehole.webp` — Ansel Adams, Firehole River, Yellowstone National Park, Wyoming, 1933–42.
   U.S. National Archives, NARA 520005, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Firehole_River,_Yellowstone_National_Park,%22_Wyoming_-_NARA_-_520005.jpg
-  From the 2000x1416 file, cropped to 0,0,2000×906; 2000x906, 135 kB. Horizon line at 0.28.
+  From the 2000x1416 file, cropped to 0,0,2000×906; 2000x906, 137 kB. Horizon line at 0.28. Sky lifted to the paper (`--lift 0.28`).
   Ends *Circling Figures*.
 
 - `geyser-pool.webp` — Ansel Adams, Fountain Geyser Pool, Yellowstone National Park, Wyoming, 1933–42.
@@ -71,13 +81,13 @@ federal government is public domain in the United States.
 - `canyon-rim.webp` — Ansel Adams, Grand Canyon National Park, Arizona, 1933–42.
   U.S. National Archives, NARA 519902, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Grand_Canyon_National_Park.%22_Arizona,_1933_-_1942_-_NARA_-_519902.jpg
-  From the 2000x1603 file, cropped to 0,0,2000×914; 2000x914, 216 kB. Horizon line at 0.10.
+  From the 2000x1603 file, cropped to 0,0,2000×914; 2000x914, 216 kB. Horizon line at 0.10. Sky lifted to the paper (`--lift 0.10`).
   Ends *Mercy*.
 
 - `teton-lake.webp` — Ansel Adams, Grand Teton National Park, Wyoming, 1933–42.
   U.S. National Archives, NARA 519907, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Grand_Teton%22_National_Park,_Wyoming,_1933_-_1942_-_NARA_-_519907.jpg
-  From the 2000x1599 file, cropped to 0,80,2000×911; 2000x911, 117 kB. Horizon line at 0.58.
+  From the 2000x1599 file, cropped to 0,80,2000×911; 2000x911, 134 kB. Horizon line at 0.58. Sky lifted to the paper (`--lift 0.58`).
   Ends *Home Alone*.
 
 - `glacier-cloud.webp` — Ansel Adams, In Glacier National Park, Montana, 1933–42.
@@ -89,19 +99,19 @@ federal government is public domain in the United States.
 - `barren-range.webp` — Ansel Adams, In Rocky Mountain National Park, Colorado, 1933–42.
   U.S. National Archives, NARA 519964, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22In_Rocky_Mountain_National_Park,%22_Colorado,_panorama_of_barren_mountains_and_shadowed_valley.,_1933_-_1942_-_NARA_-_519964.jpg
-  From the 2000x1544 file, cropped to 0,0,2000×911; 2000x911, 103 kB. Horizon line at 0.45.
+  From the 2000x1544 file, cropped to 0,0,2000×911; 2000x911, 110 kB. Horizon line at 0.45. Sky lifted to the paper (`--lift 0.45`).
   Ends *Questions and Answers*.
 
 - `owens-valley.webp` — Ansel Adams, Owens Valley from Sawmill Pass, Kings River Canyon, California, c. 1936.
   U.S. National Archives, NARA 519935, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Owens_Valley_from_Sawmill_Pass,_Kings_River_Canyon_(Proposed_as_a_national_park),%22_California,_1936.,_ca._1936_-_NARA_-_519935.jpg
-  From the 2000x1447 file, cropped to 0,0,2000×912; 2000x912, 118 kB. Horizon line at 0.32.
+  From the 2000x1447 file, cropped to 0,0,2000×912; 2000x912, 116 kB. Horizon line at 0.32. Sky lifted to the paper (`--lift 0.32`).
   Ends *Talking to Waiter*.
 
 - `rac-lake.webp` — Ansel Adams, Rac Lake, Kings River Canyon, California, c. 1936.
   U.S. National Archives, NARA 519917, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Rac_Lake,_Kings_River_Canyon_(Proposed_as_a_national_park),%22_California,_1936.,_ca._1936_-_NARA_-_519917.jpg
-  From the 1920x1410 file, cropped to 0,212,1920×874; 1920x874, 117 kB. Horizon line at 0.50.
+  From the 1920x1410 file, cropped to 0,212,1920×874; 1920x874, 135 kB. Horizon line at 0.50. Sky lifted to the paper (`--lift 0.50`).
   Ends *Humility*.
 
 - `st-marys.webp` — Ansel Adams, St. Mary's Lake, Glacier National Park, Montana, 1933–42.
@@ -149,7 +159,7 @@ federal government is public domain in the United States.
 - `jackson-lake.webp` — Ansel Adams, Jackson Lake with the Teton Range, Grand Teton National Park, Wyoming, 1933–42.
   U.S. National Archives, NARA 519909, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:(Jackson_Lake_in_foreground,_with_Teton_Range_in_background,_view_looking_southwest_from_north_end_of_the_lake.),_Grand_-_NARA_-_519909.jpg
-  From the 1920x1756 file, cropped to 0,0,1920×878; 1920x878, 65 kB. Horizon line at 0.42.
+  From the 1920x1756 file, cropped to 0,0,1920×878; 1920x878, 70 kB. Horizon line at 0.42. Sky lifted to the paper (`--lift 0.42`).
   Ends *Old Man at Dinner*.
 
 ## Nineteenth-century seas and rivers
@@ -199,5 +209,5 @@ federal government is public domain in the United States.
 - `shoshone.webp` — Timothy H. O'Sullivan, Shoshone Falls, Snake River, Idaho, 1874.
   National Gallery of Art, 92334; CC0 (Open Access).
   https://commons.wikimedia.org/wiki/File:Timothy_H._O%27Sullivan,_Shoshone_Falls,_Snake_River,_Idaho,_1874,_NGA_92334.jpg
-  From the 3840x2810 file, cropped to 0,422,3840×1742; 2400x1089, 144 kB. Horizon line at 0.30.
+  From the 3840x2810 file, cropped to 0,422,3840×1742; 2400x1089, 141 kB. Horizon line at 0.30. Sky lifted to the paper (`--lift 0.30`).
   Ends *Thuragnosia: Parable of the Man Blind to Doors*.

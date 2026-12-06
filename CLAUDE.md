@@ -688,7 +688,7 @@ Sources, rights and crops are in `public/horizons/README.md`, and `verify`
 fails a file that is not recorded there.
 
 - **Prepare a horizon with the script.**
-  `node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate]`
+  `node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]`
   crops, greys, softens and stretches onto 16-246, so five photographers and a
   century of fading read as one roll of film. Crop to a band about 2.2 to 1
   around the horizon. `verify` checks width (1600 at least), shape, that the
@@ -726,8 +726,29 @@ fails a file that is not recorded there.
   Each was an effect laid over the photograph, which is the gimmick the
   horizons were designed to avoid. A change to how a sky gives out should come
   from the photograph and the paper, not from a texture on top of them.
-- The strength of all of it is five tokens in `style.css`: `--horizon-blend`,
-  `--horizon-filter`, `--horizon-ink` (0.6 light, 0.42 dark), `--horizon-ink-held`
+- **A clear sky is lifted to the paper; every other sky keeps its tone.** That
+  is what answered the note in the end. Most of these skies are the grey of an
+  overcast day or of Adams's red filter, and under the long dissolve they laid
+  a level wash of mist across the band, which is the smoothness the poet saw.
+  `--lift` takes the sky's own tone (its 35th percentile above the line, never
+  under 150) to white, holds the darks so a ridge or a tree line keeps its
+  edge, and moves nothing at or below the line. Those horizons are marked
+  `paper` in `src/horizons.js`; `HorizonBand.vue` gives them a short dissolve
+  (gone by 26% of the band, against 72%) and no contrast filter
+  (`--horizon-filter-paper`), so the land meets the page and its outline is
+  where the picture ends. `verify` holds a `paper` horizon's white point at 252
+  or over and every other at 240-250, so the flag and the file cannot drift
+  apart. **Nine of twenty-seven, chosen by eye on laptop and phone in both
+  modes**: teton-lake, jackson-lake, barren-range, owens-valley, rac-lake,
+  firehole, canyon-rim, rain-field, shoshone. Three ways it fails, all seen:
+  cloud breaks into dark smudges on bare paper (Song, The Horse, Summer,
+  Snake River); a summit of snow against grey goes to paper with the sky (The
+  Carpenter's Grand Teton vanished on a phone and left flecks of rock); and a
+  tree with light through its branches goes to white flecks (Merced). Check a
+  new one on a phone, which shows the whole height of the file and therefore
+  all of its sky.
+- The strength of all of it is six tokens in `style.css`: `--horizon-blend`,
+  `--horizon-filter`, `--horizon-filter-paper`, `--horizon-ink` (0.6 light, 0.42 dark), `--horizon-ink-held`
   (what a resting pointer brings it up to, 0.74 and 0.54) and `--horizon-grain`.
   It shipped at 0.78 and 0.58 and the poet asked for subtler. The dark values are
   lower because a negative's pale ground against a pale band is louder than a

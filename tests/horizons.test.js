@@ -10,6 +10,7 @@ import {
   horizonForVisit,
   horizonNotHere
 } from '../src/horizons.js';
+import { liftSky } from '../scripts/prepare-horizon.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const poemFiles = fs.readdirSync(path.join(root, 'poems')).filter(name => name.endsWith('.md'));
@@ -57,4 +58,38 @@ test('the page that is not here has a horizon no poem has', () => {
   const horizon = horizonNotHere();
   assert.ok(horizon && HORIZONS[horizon.name]);
   assert.ok(!Object.values(poemHorizons).includes(horizon.name));
+});
+
+test('paper is a flag, and it reaches the band', () => {
+  for (const [name, horizon] of Object.entries(HORIZONS)) {
+    assert.ok(!('paper' in horizon) || horizon.paper === true, `${name}: paper is either true or left out`);
+  }
+  const lifted = Object.keys(HORIZONS).find(name => HORIZONS[name].paper);
+  const kept = Object.keys(HORIZONS).find(name => !HORIZONS[name].paper);
+  const poemOf = name => Object.keys(poemHorizons).find(poem => poemHorizons[poem] === name);
+  if (lifted && poemOf(lifted)) assert.equal(horizonForPoem(poemOf(lifted)).paper, true);
+  if (kept && poemOf(kept)) assert.equal(horizonForPoem(poemOf(kept)).paper, false);
+});
+
+test('a lifted sky goes to the paper and the land does not move', () => {
+  // Ten rows: a grey sky with a dark ridge standing in it, the line at 0.6,
+  // and water below the line the same grey as the sky.
+  const width = 6;
+  const height = 10;
+  const grey = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) grey[y * width + x] = x === 1 ? 30 : 160;
+  }
+  const before = Uint8Array.from(grey);
+  const sky = liftSky(grey, width, height, 0.6);
+  assert.equal(sky, 160);
+  for (let y = 0; y < 4; y++) {
+    assert.equal(grey[y * width], 255, `row ${y}: the sky reaches the paper`);
+    assert.equal(grey[y * width + 1], 30, `row ${y}: the ridge keeps its dark`);
+  }
+  for (let y = 6; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      assert.equal(grey[y * width + x], before[y * width + x], `row ${y}: nothing below the line moves`);
+    }
+  }
 });

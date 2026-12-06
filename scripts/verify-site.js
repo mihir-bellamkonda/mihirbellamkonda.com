@@ -398,10 +398,17 @@ for (const [name, file] of horizonFiles) {
   // 99th percentile of 189 and is still a finished print. Every prepared file
   // lands at 13-19 and 245-248; the raw downloads ran from 0 to 59 and from
   // 140 to 251. A file outside the band has not been through the script.
+  // A clear sky lifted to the paper (`paper`, prepared with --lift) reaches
+  // white instead, and has to: a lifted sky that stops short of it is a grey
+  // wash under a short dissolve, which is the one thing the lift is for.
   const black = at(0.004);
   const white = at(0.996);
   check(black >= 10 && black <= 24, `${name}: its black point is ${black}, not the house 16. Put it through scripts/prepare-horizon.js.`);
-  check(white >= 240 && white <= 250, `${name}: its white point is ${white}, not the house 246. Put it through scripts/prepare-horizon.js.`);
+  if (HORIZONS[name].paper) {
+    check(white >= 252, `${name}: marked paper, but its white point is ${white}, so its sky never reaches the page. Prepare it with --lift ${line}.`);
+  } else {
+    check(white >= 240 && white <= 250, `${name}: its white point is ${white}, not the house 246. Put it through scripts/prepare-horizon.js${white > 250 ? ', without --lift, or mark it paper in src/horizons.js' : ''}.`);
+  }
   check(kb < 400, `${name}: ${kb.toFixed(0)} kB. Every page loads one; keep it under 400.`);
 }
 

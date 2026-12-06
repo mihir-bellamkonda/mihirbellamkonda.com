@@ -6,7 +6,7 @@
     v-if="horizon"
     ref="frame"
     class="horizon"
-    :class="{ 'is-exposed': exposed }"
+    :class="{ 'is-exposed': exposed, 'is-paper': horizon.paper }"
     :data-horizon="horizon.name"
     :style="{ '--seat': seat, '--drift': drift }"
     aria-hidden="true"
@@ -165,6 +165,15 @@ onBeforeUnmount(() => {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* A sky already lifted to the paper (`paper` in src/horizons.js) has nothing
+   left to dissolve, and the long dissolve would only fade the land into a
+   wash. It gets the top edge taken off and nothing more, so the ridge is
+   drawn at its own strength and its outline is where the picture ends. */
+.horizon.is-paper {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.55) 10%, #000 26%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.55) 10%, #000 26%);
+}
+
 .horizon img {
   position: absolute;
   inset: 0;
@@ -184,6 +193,12 @@ onBeforeUnmount(() => {
     transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   user-select: none;
   -webkit-user-drag: none;
+}
+
+/* And no contrast filter, which exists to grey a sky toward the paper and
+   would put the grey back into one that is already there. */
+.horizon.is-paper img {
+  filter: var(--horizon-filter-paper);
 }
 
 .horizon.is-exposed img {

@@ -754,17 +754,21 @@ fails a file that is not recorded there.
   even Mount Sheridan's range stays under the word on a laptop. Measured at
   1440×900, the word's box covers 6% to 27% of the band from its top. A
   horizon joins the opening only if it clears that on a laptop in both modes.
+  Shown all seven side by side in December 2026, the poet kept all seven,
+  one at random per visit, rather than settling on one.
 - **It develops once, the way a print does in the tray.** The first time it
   is on screen and image and viewport have both arrived, the whole picture
   comes up at once, nothing travelling across it: the deepest shadows first
   and faint, then the middle tones, the palest — haze, sky, snow — last,
-  about ten seconds in. It is `brightness(var(--develop))` in front of the
+  about sixteen seconds in. It is `brightness(var(--develop))` in front of the
   band's own filter, `--develop` a registered property eased from 3.4 to 1;
   that is why `--horizon-filter-paper` is `contrast(1)` on paper and not
   `none`, which a filter list cannot hold. It was a plain three-second
   fade-in, which brings every tone up together; a prototype that swept a
   front across the picture along a map of its tones was called cheap and
-  obvious, and the poet asked for slower, subtler and more organic. Do not
+  obvious, and the poet asked for slower, subtler and more organic. It
+  shipped at ten seconds and the poet asked for slower still, so it runs
+  sixteen, with the first faint shadows held back over five. Do not
   bring back anything that moves across the print. It stays developed. As the band crosses the screen the photograph
   rises a few percent inside it (`animation-timeline: view()`, so no script and
   nothing where a browser cannot do it). A resting mouse turns the view a degree
@@ -824,8 +828,8 @@ fails a file that is not recorded there.
   contours are drawn on in the paper above it, like the map of the ground they
   stand in; Home Alone's Broads end hard on their treeline and the far fields
   keep their haze beside it; The Economy's city is lifted along its own
-  roofline. Then four more, guessed on the poet's behalf the same day and to
-  be confirmed: Circling Figures' snow goes to the paper everywhere (one pass)
+  roofline. Then four more, guessed on the poet's behalf the same day and
+  confirmed by them later that day: Circling Figures' snow goes to the paper everywhere (one pass)
   while the trees above the long path thin out with height (a second pass
   that is met, `merge: 'lighter'`, rather than added); The Gesture's rock is
   found by its grain, because O'Sullivan's sky is the grey of its shaded

@@ -80,7 +80,7 @@ CLAUDE.md, and `scripts/horizon-edges.js`).
 Every other horizon still takes the level mask and should get its own edge in
 time, one picture at a time, with the poet choosing.
 
-## Round two, guessed 7 December 2026 — to confirm
+## Round two, guessed 7 December 2026 and confirmed
 
 The poet asked for best guesses to be shipped and talked over the next day.
 The review sheet for this round (laptop, phone, light, dark for each option)
@@ -101,3 +101,17 @@ Not shipped, and worth showing again if a guess is turned down: the beech
 CC0), which the edge script can already cut with a texture pass, and the
 Atkins ferns (`Anna Atkins, Ferns. Specimen of Cyanotype, 1840s, NGA 136477`,
 CC0), negated and cut as silhouettes.
+
+### The poet's answers to round two
+
+| Item | Answer | Done |
+|---|---|---|
+| Circling Figures, the snow to the paper | Yes | As shipped |
+| The Gesture, Inscription Rock | Yes | As shipped |
+| The Carpenter | The log jam | As shipped |
+| Song | Talbot's leaf, its upper half | As shipped |
+| The develop | Slower still | Ten seconds to sixteen; the first shadows over five seconds, not 3.4 |
+| The opening | Keep all seven, one at random per visit | Unchanged |
+
+The beech and the Atkins ferns stay unshipped. Every other horizon still
+takes the level mask and waits for an edge of its own.

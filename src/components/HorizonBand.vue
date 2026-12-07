@@ -47,7 +47,7 @@ import { prefersReducedMotion } from '../motion.js';
  * out of the paper the way a print does in the tray: the whole picture at
  * once, nothing travelling across it, the deepest shadows first and faint,
  * then the middle tones, and the palest parts — haze, sky, snow — last, about
- * ten seconds in. That is a brightness() in front of the band's own filter,
+ * sixteen seconds in. That is a brightness() in front of the band's own filter,
  * eased from 3.4 down to 1 (`--develop`): at 3.4 only the darkest tones are
  * short of white, and each lighter tone arrives as it falls. The first
  * version swept a hard front across the picture along a map of its tones and
@@ -262,8 +262,8 @@ onBeforeUnmount(() => {
   scale: 1.06;
   transform: translateX(calc(var(--drift, 0) * -1.1%));
   transition:
-    opacity 3.4s cubic-bezier(0.35, 0.15, 0.25, 1) 0.2s,
-    --develop 10s cubic-bezier(0.3, 0.3, 0.25, 1) 0.2s,
+    opacity 5s cubic-bezier(0.35, 0.15, 0.25, 1) 0.2s,
+    --develop 16s cubic-bezier(0.3, 0.3, 0.25, 1) 0.2s,
     transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   user-select: none;
   -webkit-user-drag: none;
@@ -298,7 +298,7 @@ onBeforeUnmount(() => {
     opacity: var(--horizon-ink-held);
     transition:
       opacity 0.9s ease,
-      --develop 10s cubic-bezier(0.3, 0.3, 0.25, 1),
+      --develop 16s cubic-bezier(0.3, 0.3, 0.25, 1),
       transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }

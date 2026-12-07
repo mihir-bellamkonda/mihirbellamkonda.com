@@ -115,3 +115,32 @@ test('a lifted sky goes to the paper and the land does not move', () => {
     }
   }
 });
+
+test('a horizon is cut by a recipe exactly when it is marked edge', async () => {
+  const { EDGES } = await import('../scripts/horizon-edges.js');
+  for (const name of Object.keys(EDGES)) assert.ok(HORIZONS[name]?.edge, `${name} has a recipe but is not marked edge`);
+  for (const [name, horizon] of Object.entries(HORIZONS)) {
+    if (horizon.edge) assert.ok(EDGES[name], `${name} is marked edge but has no recipe`);
+  }
+});
+
+test('an edge keeps one body and leaves no scatter in the paper', async () => {
+  const { cutEdge } = await import('../scripts/horizon-edges.js');
+  // A pale sky over dark ground, with a dark speck floating in the sky.
+  const width = 400;
+  const height = 200;
+  const grey = Buffer.alloc(width * height, 220);
+  for (let y = 120; y < height; y++) grey.fill(40, y * width, (y + 1) * width);
+  for (let y = 40; y < 52; y++) for (let x = 200; x < 212; x++) grey[y * width + x] = 30;
+  const out = await cutEdge(grey, width, height, {
+    passes: [{
+      front: { points: [[0, 0.6], [1, 0.6]] },
+      mode: 'develop', reach: 0.3, blur: 1, knee: 0.08,
+      edge: { smooth: 1, feather: 1 }
+    }]
+  });
+  assert.equal(out[0], 255, 'the top row is paper');
+  assert.ok(out[46 * width + 206] > 250, 'the floating speck has gone to paper');
+  assert.ok(out[100 * width + 50] > 250, 'the sky has gone to paper');
+  assert.ok(out[180 * width + 200] < 60, 'the ground is kept at its own tone');
+});

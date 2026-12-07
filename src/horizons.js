@@ -10,9 +10,10 @@
  * It began as twenty-seven landscapes, eleven of them mountains, and the poet
  * found it too many mountains. It is broader now and grouped below: water,
  * ground, things seen close (Atget's roots and trunks at Saint-Cloud, Le
- * Gray's path and tree at Fontainebleau), what people built on the line (an
- * aqueduct, a rail yard), two mountains, and two views from above: a square
- * in snow from a tower, and the earth from the moon. A horizon here is
+ * Gray's path and tree at Fontainebleau, a leaf Talbot laid on his paper),
+ * what people built on the line or floated down it (an aqueduct, a rail
+ * yard, Muybridge's San Francisco, a log jam), two mountains, and two views
+ * from above: a square in snow from a tower, and the earth from the moon. A horizon here is
  * wherever the page meets a surface — a sky line, a forest floor, the base of
  * a trunk — and the band treats them alike.
  *
@@ -23,8 +24,8 @@
  * echo the poem has to be read to hear. Summer, which sings "This land is your
  * land", ends on Lange's tractored-out farm of 1938; My Mentorship Problem,
  * whose mentor reaches for Goethe, ends on Vesuvius, which Goethe climbed
- * three times; The Carpenter, whose last line holds them "like any wood", on
- * a trunk at Saint-Cloud; Brahmanda, which ends the world on an egg, on the
+ * three times; The Carpenter, whose children might one day be "only stock in
+ * the back", on a river jammed with cut logs; Brahmanda, which ends the world on an egg, on the
  * earth rising over the moon. Nothing in a band illustrates a line.
  *
  * The index draws one at random on each visit, and the opening draws from
@@ -62,6 +63,16 @@
  * the top of the file and shows nothing but sky. Home Alone did, with its
  * `top` on the clouds.
  *
+ * `edge` marks a horizon cut along its own shapes in the file, by a recipe in
+ * scripts/horizon-edges.js, so HorizonBand.vue prints it with no gradient at
+ * all. The poet hates an even fade laid over an uneven picture: a level line
+ * dissolving Atget's roots read as fog on the forest floor, and Emerson's
+ * trees went into a mist that was never in the photograph. An edged horizon
+ * gives out where its own picture does — the dark earth reaching highest, a
+ * treeline, a run of roofs — and is seated like a paper one, whose top is
+ * paper already. A level fade is only right where the picture's own horizon
+ * is level: the sea.
+ *
  * Where the subject is not a skyline, `line` is the ground it stands on: the
  * wagon's in the Carson dunes, the near bank of the Broads, the forest floor
  * at Fontainebleau. What HorizonBand.vue seats is that, and the rest of the
@@ -74,7 +85,7 @@ export const HORIZONS = {
   'overflow':          { line: 0.14 },
   'jackson-lake':      { line: 0.42, top: 0.18, paper: true },
   'geyser-pool':       { line: 0.40 },
-  'broads-river':      { line: 0.62 },
+  'broads-river':      { line: 0.62, edge: true },
   'rushy-shore':       { line: 0.32, top: 0.03 },
   'pond-moonlight':    { line: 0.32 },
   'great-wave':        { line: 0.42 },
@@ -94,16 +105,20 @@ export const HORIZONS = {
   'firehole':          { line: 0.28, top: 0.05, paper: true },
   'carnac':            { line: 0.27, paper: true },
   'vesuvius':          { line: 0.72 },
+  'inscription-rock':  { line: 0.97, top: 0.03, edge: true },
 
   // Close to: trees, bark, roots, a path under them.
   'saint-cloud-trunk': { line: 0.26 },
-  'saint-cloud-roots': { line: 0.50 },
+  'saint-cloud-roots': { line: 0.50, edge: true },
   'sandy-path':        { line: 0.60 },
   'tree-in-mist':      { line: 0.42 },
+  'talbot-leaf':       { line: 0.97, top: 0.42, edge: true },
 
   // What people built on the line.
   'aqua-claudia':      { line: 0.32, top: 0.13, paper: true },
   'hand-of-man':       { line: 0.50 },
+  'san-francisco':     { line: 0.42, edge: true },
+  'log-jam':           { line: 0.44, top: 0.36, edge: true },
 
   // Mountains, kept to a few.
   'barren-range':      { line: 0.45, top: 0.17, paper: true },
@@ -111,12 +126,12 @@ export const HORIZONS = {
 
   // From above: a square in snow seen from a tower, and the earth seen from
   // the moon.
-  'madison-square':    { line: 0.60 },
+  'madison-square':    { line: 0.60, top: 0.24, edge: true },
   'earthrise':         { line: 0.35, top: 0.12, paper: true }
 };
 
 const POEMS = {
-  'the-carpenter': 'saint-cloud-trunk',
+  'the-carpenter': 'log-jam',
   gaps: 'mount-sheridan',
   summer: 'tractored-out',
   'questions-and-answers': 'barren-range',
@@ -132,12 +147,12 @@ const POEMS = {
   brahmanda: 'earthrise',
   'thuragnosia-parable-of-the-man-blind-to-doors': 'aqua-claudia',
   'old-man-at-dinner': 'jackson-lake',
-  'the-economy': 'hand-of-man',
+  'the-economy': 'san-francisco',
   'musician-s-daughter': 'sun-normandy',
-  'the-gesture': 'sandy-path',
+  'the-gesture': 'inscription-rock',
   'talking-to-waiter': 'owens-valley',
   'my-mentorship-problem': 'vesuvius',
-  song: 'tree-in-mist',
+  song: 'talbot-leaf',
   'the-tailors': 'cotton-field',
   'home-alone': 'broads-river',
   humility: 'rushy-shore',
@@ -170,7 +185,8 @@ function entry(name) {
         src: `/horizons/${name}.webp`,
         line: horizon.line,
         top: typeof horizon.top === 'number' ? horizon.top : null,
-        paper: Boolean(horizon.paper)
+        paper: Boolean(horizon.paper),
+        edge: Boolean(horizon.edge)
       }
     : null;
 }

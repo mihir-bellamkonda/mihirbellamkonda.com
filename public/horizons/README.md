@@ -1,6 +1,6 @@
 # Horizons
 
-Thirty-three horizons, one at the foot of every page.
+Thirty-seven horizons, one at the foot of every page.
 
 This is a stand-in library: public-domain photographs from Wikimedia Commons,
 gathered in December 2026 to hold the place of the poet's own until they
@@ -32,9 +32,19 @@ bare paper as smudges; nor is a snow summit against grey, which would go with
 the sky, nor a tree with light through its branches, whose gaps would go to
 paper as flecks.
 
+Seven go further again, and are cut along their own shapes in the file
+(`edge`, by a recipe in `scripts/horizon-edges.js`, which `prepare-horizon.js`
+applies without being asked). The poet hates an even fade laid over an uneven
+picture, so these give out where the picture does: Atget's dark earth reaching
+highest with the paper keeping contour lines of what went, Emerson's trees with
+the far fields' haze behind them, Muybridge's roofs, Coburn's square with its
+snow gone to the paper, the outline of O'Sullivan's rock, the far edge of a log
+jam, and the teeth of Talbot's leaf. The band prints them with no gradient.
+Their entries below say so.
+
 The site, not the file, does the rest. Each horizon is multiplied into the
-paper, its top dissolved by a mask, and in dark mode printed as its own
-negative. A grain tile, `grain.webp`, lies over every one of them: 180 pixels
+paper, its top dissolved by a mask unless it is edged, and in dark mode printed
+as its own negative. A grain tile, `grain.webp`, lies over every one of them: 180 pixels
 of gaussian noise, generated rather than found, so it has no source.
 
 Chosen for tone first, the way the collage was: a calm upper half that can
@@ -191,7 +201,8 @@ The naturalistic and pictorialist photographers who argued photography into an a
 - `broads-river.webp` — Peter Henry Emerson and Thomas Goodall, a plate from Life and Landscape on the Norfolk Broads, 1885–86.
   The Metropolitan Museum of Art, DP206306; CC0 (Open Access).
   https://commons.wikimedia.org/wiki/File:Life_and_Landscape_on_the_Norfolk_Broads_MET_DP206306.jpg
-  From the 3840x2317 file, cropped to 192,174,3475×1900; 2400x1312, 110 kB. Horizon line at 0.62.
+  From the 3840x2317 file, cropped to 192,174,3475×1900; 2400x1312, 65 kB. Horizon line at 0.62.
+  Edged: the sky goes to paper and the land ends on its own trees, with the far fields' haze kept (`scripts/horizon-edges.js`).
   Ends *Home Alone*.
 
 - `rushy-shore.webp` — Peter Henry Emerson, A Rushy Shore, plate XXXV from Life and Landscape on the Norfolk Broads, 1887.
@@ -204,13 +215,23 @@ The naturalistic and pictorialist photographers who argued photography into an a
   Public domain (Google Art Project reproduction).
   https://commons.wikimedia.org/wiki/File:Alfred_Stieglitz_-_The_Hand_of_Man_-_Google_Art_Project.jpg
   From the 3840x2850 file, cropped to 38,713,3763×1710; 2400x1091, 310 kB. Horizon line at 0.50.
-  Ends *The Economy*.
+  Ended *The Economy* until December 2026; now drawn only on the index.
 
 - `madison-square.webp` — Alvin Langdon Coburn, The Octopus, New York, 1912. Madison Square in snow, from the Metropolitan Life tower.
   Public domain (Google Art Project reproduction).
   https://commons.wikimedia.org/wiki/File:Alvin_Langdon_Coburn_-_The_Octopus,_New_York_-_Google_Art_Project.jpg
-  From the 3367x4465 file, cropped to 40,1786,3286×1540; 2400x1125, 111 kB. Horizon line at 0.60.
+  From the 3367x4465 file, cropped to 40,1786,3286×1540; 2400x1125, 58 kB. Horizon line at 0.60. Drawn whole from 0.24 down (`top`).
+  Edged: the snow goes to the paper everywhere, leaving the paths, the ring and the trees as drawings, and above the long curved path the trees thin out with height, the darkest last (`scripts/horizon-edges.js`).
   Ends *Circling Figures*.
+
+## Muybridge's San Francisco, 1878
+
+- `san-francisco.webp` — Eadweard Muybridge, Panorama of San Francisco from California Street Hill, April 1878, taken from the tower of the Mark Hopkins mansion: thirteen plates making a full circle.
+  Public domain (Muybridge died in 1904).
+  https://commons.wikimedia.org/wiki/File:Panorama_of_San_Francisco_by_Eadweard_Muybridge,_1878.jpg
+  From the 8458x900 file, cropped to 2537,54,2876×774, the middle third of the circle inside the mount; 2400x646, 186 kB. Horizon line at 0.42.
+  Edged: the sky lifts to paper and the city ends on its own roofs and hills; the joins between the plates are healed out of the sky and left where they cross the city (`scripts/horizon-edges.js`).
+  Ends *The Economy*.
 
 ## In the woods: Le Gray at Fontainebleau, Atget at Saint-Cloud
 
@@ -220,25 +241,44 @@ Things seen close rather than far: a trunk, roots, a path, a tree in mist. The h
   The Metropolitan Museum of Art, DP150975; CC0 (Open Access).
   https://commons.wikimedia.org/wiki/File:Fontainebleau,_chemin_sablonneux_montant_MET_DP150975.jpg
   From the 3829x3054 file, cropped to 19,1222,3791×1726; 2400x1093, 169 kB. Horizon line at 0.60.
-  Ends *The Gesture*.
+  Ended *The Gesture* until December 2026; now drawn only on the index.
 
 - `tree-in-mist.webp` — Gustave Le Gray, Tree Study, Forest of Fontainebleau, c. 1856.
   The Metropolitan Museum of Art, DT1123; CC0 (Open Access).
   https://commons.wikimedia.org/wiki/File:Tree_Study,_Forest_of_Fontainebleau_MET_DT1123.jpg
   From the 3811x2952 file, cropped to 38,1122,3716×1689; 2400x1091, 166 kB. Horizon line at 0.42.
-  Ends *Song*.
+  Ended *Song* until December 2026; now drawn only on the index.
 
 - `saint-cloud-trunk.webp` — Eugène Atget, Saint-Cloud, 1910–23.
   Bibliothèque nationale de France, btv1b105189350; public domain.
   https://commons.wikimedia.org/wiki/File:St_Cloud_-_btv1b105189350_(1_of_2).jpg
   From the 3840x3155 file, cropped to 77,1199,3686×1672; 2400x1089, 396 kB. Horizon line at 0.26.
-  Ends *The Carpenter*.
+  Ended *The Carpenter* until December 2026; now drawn only on the index. It could not be given an edge of its own: the trunk runs off the top of Atget's frame, so any cut leaves a stump.
 
 - `saint-cloud-roots.webp` — Eugène Atget, Tree Roots, Saint-Cloud, negative 1906, print 1920s.
   Public domain (Google Art Project reproduction).
   https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Atget_(French_-_Tree_Roots,_Saint-Cloud_-_Google_Art_Project.jpg
-  From the 3296x4278 file, cropped to 33,2225,3230×1698; 2400x1262, 355 kB. Horizon line at 0.50.
+  From the 3296x4278 file, cropped to 33,2225,3230×1698; 2400x1262, 272 kB. Horizon line at 0.50.
+  Edged: the dark earth reaches highest and the pale roots go to paper first, and the paper keeps contour lines of what went (`scripts/horizon-edges.js`).
   Ends *Atlas*.
+
+## Talbot's leaf, c. 1839
+
+- `talbot-leaf.webp` — William Henry Fox Talbot, Leaf, c. 1839. A photogenic drawing: the leaf laid on sensitised paper in the sun, so the print is a negative, the leaf pale on a dark ground.
+  The Metropolitan Museum of Art, DP167360; CC0 (Open Access).
+  https://commons.wikimedia.org/wiki/File:-Leaf-_MET_DP167360.jpg
+  From the 2439x1962 file, rotated 36.4° clockwise to lay the midrib level (`--rotate 36.4`, 3127x3027), cropped to 313,378,2502×1135, the upper half of the leaf, and negated; 2400x1089, 177 kB. Its darks are stretched to the house black again after the cut, since the mount it took away had been the darkest thing in the crop. Horizon line at 0.97, the midrib. Drawn whole from 0.42 down (`top`).
+  Edged: found by its veins, which nothing else on the sheet has, and cut along its own teeth; the mount and the ground go to paper (`scripts/horizon-edges.js`). Printed as its own negative in dark mode, it is Talbot's negative again.
+  Ends *Song*.
+
+## A log jam on the Connecticut River, after 1898
+
+- `log-jam.webp` — Detroit Publishing Company, A Log Jam on the Connecticut River, Connecticut, after 1898 (postcard no. 11760).
+  New York Public Library, b12647398-69651; public domain.
+  https://commons.wikimedia.org/wiki/File:A_Log_Jam_on_the_Connecticut_River,_Connecticut_(NYPL_b12647398-69651).tiff
+  From the 2408x1620 TIFF, cropped to 157,551,2071×948, inside the card's border and above its printed caption; 2071x948, 135 kB. Horizon line at 0.44, the jam's far edge. Drawn whole from 0.36 down (`top`). A colour postcard, so it carries the halftone of the press.
+  Edged: the hill and the sky go, and the jam ends on its own far edge, with the far bank's trees kept as far as their darks carry them (`scripts/horizon-edges.js`).
+  Ends *The Carpenter*.
 
 ## Ground, stone and fire
 
@@ -267,6 +307,13 @@ Dunes, standing stones, a ruined aqueduct and an eruption: ground that people cr
   https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._2503_-_Napoli_-_Eruzione_del_Vesuvio_26_Aprile_1872.jpg
   From the 2108x1620 file, cropped to 63,648,1971×896; 1971x896, 87 kB. Horizon line at 0.72.
   Ends *My Mentorship Problem*.
+
+- `inscription-rock.webp` — Timothy H. O'Sullivan, South Side of Inscription Rock, New Mexico, 1873, for the Wheeler survey. El Morro, where travellers cut their names and signs into the stone for three centuries.
+  Library of Congress; public domain.
+  https://commons.wikimedia.org/wiki/File:Timothy_O%27Sullivan,_South_side_of_Inscription_Rock,_New_Mexico,_1873.jpg
+  From the 4239x3129 file, cropped to 0,0,4239×2769; 2400x1568, 157 kB. Horizon line at 0.97. Drawn whole from 0.03 down (`top`).
+  Edged: his sky is the grey of the rock's own shaded faces, so the rock is found by its grain instead, and the sky is cut away along its outline (`scripts/horizon-edges.js`).
+  Ends *The Gesture*.
 
 ## From the moon
 

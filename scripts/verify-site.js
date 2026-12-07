@@ -5,6 +5,7 @@ import { ghost, rngFor } from '../src/asemic.js';
 import { normalizeWords, specimenVocabulary } from '../src/specimen-vocabulary.js';
 import studies from '../src/collage-studies.js';
 import { HORIZONS, poemHorizons } from '../src/horizons.js';
+import { EDGES } from './horizon-edges.js';
 import sharp from 'sharp';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -369,6 +370,9 @@ for (const poem of poems) {
 }
 
 const horizonNotes = fs.readFileSync(path.join(root, 'public/horizons/README.md'), 'utf8');
+for (const name of Object.keys(EDGES)) {
+  check(Boolean(HORIZONS[name]?.edge), `${name}: scripts/horizon-edges.js cuts it, but src/horizons.js does not mark it edge, so the band will lay a gradient over its own edge.`);
+}
 for (const [name, file] of horizonFiles) {
   const line = HORIZONS[name].line;
   check(typeof line === 'number' && line > 0 && line < 1, `${name}: its horizon line must be a share of the height, between 0 and 1.`);
@@ -404,7 +408,13 @@ for (const [name, file] of horizonFiles) {
   const black = at(0.004);
   const white = at(0.996);
   check(black >= 10 && black <= 24, `${name}: its black point is ${black}, not the house 16. Put it through scripts/prepare-horizon.js.`);
-  if (HORIZONS[name].paper) {
+  // An edged horizon is cut along its own shapes in the file and printed with
+  // no gradient, so its paper has to be paper: a cut that stops short of white
+  // leaves a grey sheet standing where the picture was meant to give out.
+  if (HORIZONS[name].edge) {
+    check(Boolean(EDGES[name]), `${name}: marked edge, but scripts/horizon-edges.js has no recipe for it.`);
+    check(white >= 252, `${name}: marked edge, but its white point is ${white}. Put it through scripts/prepare-horizon.js, which cuts it by its recipe.`);
+  } else if (HORIZONS[name].paper) {
     check(white >= 252, `${name}: marked paper, but its white point is ${white}, so its sky never reaches the page. Prepare it with --lift ${line}.`);
   } else {
     check(white >= 240 && white <= 250, `${name}: its white point is ${white}, not the house 246. Put it through scripts/prepare-horizon.js${white > 250 ? ', without --lift, or mark it paper in src/horizons.js' : ''}.`);

@@ -6,7 +6,7 @@
     v-if="horizon"
     ref="frame"
     class="horizon"
-    :class="{ 'is-exposed': exposed, 'is-paper': horizon.paper }"
+    :class="{ 'is-exposed': exposed, 'is-paper': horizon.paper, 'is-edge': horizon.edge }"
     :data-horizon="horizon.name"
     :style="{ '--seat': seat, '--gap': gap, '--drift': drift }"
     aria-hidden="true"
@@ -44,7 +44,16 @@ import { prefersReducedMotion } from '../motion.js';
  * dimming, and here that is literal.
  *
  * It develops once. The first time a reader reaches it, the print comes up
- * out of the paper over a few seconds, and it stays developed after that —
+ * out of the paper the way a print does in the tray: the whole picture at
+ * once, nothing travelling across it, the deepest shadows first and faint,
+ * then the middle tones, and the palest parts — haze, sky, snow — last, about
+ * ten seconds in. That is a brightness() in front of the band's own filter,
+ * eased from 3.4 down to 1 (`--develop`): at 3.4 only the darkest tones are
+ * short of white, and each lighter tone arrives as it falls. The first
+ * version swept a hard front across the picture along a map of its tones and
+ * read, in the poet's word, as cheap; before that it was a plain fade-in of
+ * the whole print, which brings every tone up together and is what a screen
+ * does, not paper. It stays developed after that —
  * scrolling back up past it does not undo it. As the band crosses the screen
  * the photograph rises a little within it, which is the horizon coming up as
  * the reader comes down the page; and a resting mouse pointer turns the view a
@@ -127,11 +136,14 @@ function place() {
   let edge = slack < -0.5 ? Math.max(slack, Math.min(0, at * height - line * drawn)) : 0;
   let opened = 0;
 
+  // An edged horizon's top is paper already, like a lifted sky's, and is
+  // seated the same way.
+  const paperTop = horizon.paper || horizon.edge;
   const keep = horizon.top;
   if (typeof keep === 'number') {
-    const clear = (horizon.paper ? CLEAR_AT.paper : CLEAR_AT.veil) * height;
+    const clear = (paperTop ? CLEAR_AT.paper : CLEAR_AT.veil) * height;
     if (edge + keep * drawn < clear) edge = Math.min(0, clear - keep * drawn);
-    if (horizon.paper && edge + keep * drawn < clear) {
+    if (paperTop && edge + keep * drawn < clear) {
       // Still short, with the photograph already flush to the top: open
       // paper above it. The box the image covers shrinks by the gap, which
       // on a screen that fits the photograph by its height shrinks the
@@ -202,6 +214,14 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/* Registered, so it can be eased: an unregistered custom property only
+   flips from one value to the other. */
+@property --develop {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
 .horizon {
   position: relative;
   overflow: hidden;
@@ -234,26 +254,40 @@ onBeforeUnmount(() => {
   object-fit: cover;
   object-position: 50% var(--seat, 50%);
   mix-blend-mode: var(--horizon-blend);
-  filter: var(--horizon-filter);
+  --develop: 3.4;
+  filter: brightness(var(--develop)) var(--horizon-filter);
   opacity: 0;
   /* Slightly larger than its frame, so the drift and the rise never show an
      edge. */
   scale: 1.06;
   transform: translateX(calc(var(--drift, 0) * -1.1%));
   transition:
-    opacity 2.8s cubic-bezier(0.25, 0.6, 0.2, 1) 0.15s,
+    opacity 3.4s cubic-bezier(0.35, 0.15, 0.25, 1) 0.2s,
+    --develop 10s cubic-bezier(0.3, 0.3, 0.25, 1) 0.2s,
     transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   user-select: none;
   -webkit-user-drag: none;
 }
 
+/* A horizon cut along its own shapes (`edge`, scripts/horizon-edges.js)
+   carries its edge in the file: the earth giving out over Atget's roots, the
+   line of Emerson's trees. A gradient here would lay the level fade back over
+   the uneven picture, which is exactly what the cut is for. The band only
+   guards its own top row, which the file has already made paper. */
+.horizon.is-edge {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 3%);
+}
+
 /* And no contrast filter, which exists to grey a sky toward the paper and
    would put the grey back into one that is already there. */
-.horizon.is-paper img {
-  filter: var(--horizon-filter-paper);
+.horizon.is-paper img,
+.horizon.is-edge img {
+  filter: brightness(var(--develop)) var(--horizon-filter-paper);
 }
 
 .horizon.is-exposed img {
+  --develop: 1;
   opacity: var(--horizon-ink);
 }
 
@@ -264,6 +298,7 @@ onBeforeUnmount(() => {
     opacity: var(--horizon-ink-held);
     transition:
       opacity 0.9s ease,
+      --develop 10s cubic-bezier(0.3, 0.3, 0.25, 1),
       transform 2.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }

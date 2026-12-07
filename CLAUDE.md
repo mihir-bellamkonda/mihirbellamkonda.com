@@ -102,6 +102,7 @@ src/horizons.js                   which landscape ends which page, and where its
 src/style.css                     design tokens only
 scripts/prepare-plate.js          a found photograph -> a plate, in the house treatment
 scripts/prepare-horizon.js        a found landscape -> a horizon, in the house treatment
+scripts/horizon-edges.js          each edged horizon's own edge, as a recipe
 scripts/verify-site.js            production checks; `npm run verify`
 public/collage/                   collage imagery, with sources and rights
 public/horizons/                  the horizons, with sources and rights
@@ -681,7 +682,7 @@ the sky goes dark into the dark paper and the ground comes up pale into the
 pale band. That is the house rule about dark mode made literal, not an
 exception to it.
 
-The library is a stand-in: thirty-three public-domain photographs from
+The library is a stand-in: thirty-seven public-domain photographs from
 Wikimedia Commons holding the place of the poet's own. It began as
 twenty-seven landscapes, eleven of them mountains, and in December 2026 the
 poet said too many mountains and asked for textures — trees, bark, stones.
@@ -692,6 +693,13 @@ Vesuvius erupting in 1872; Atget's trunk and roots at Saint-Cloud and Le
 Gray's path and tree at Fontainebleau, seen close, where the horizon is the
 forest floor; Stieglitz's rail yard; two mountains; and two views from above,
 Coburn's Madison Square in snow and Apollo 8's black-and-white Earthrise.
+Four more came in December 2026, each for a poem whose old picture the poet
+asked to change: a stretch of Muybridge's 1878 panorama of San Francisco
+(The Economy; the seams down it are the gaps between his mounted prints and
+are left in), O'Sullivan's Inscription Rock (The Gesture), a Detroit
+Publishing postcard of a log jam on the Connecticut River (The Carpenter),
+and a leaf Talbot laid on his paper around 1839 (Song). The pictures they
+replaced stay in the library for the index.
 Sources, rights and crops are in `public/horizons/README.md`, and `verify`
 fails a file that is not recorded there.
 
@@ -746,9 +754,18 @@ fails a file that is not recorded there.
   even Mount Sheridan's range stays under the word on a laptop. Measured at
   1440×900, the word's box covers 6% to 27% of the band from its top. A
   horizon joins the opening only if it clears that on a laptop in both modes.
-- **It develops once.** The print comes up out of the paper over about three
-  seconds the first time it is on screen and image and viewport have both
-  arrived, and stays developed. As the band crosses the screen the photograph
+- **It develops once, the way a print does in the tray.** The first time it
+  is on screen and image and viewport have both arrived, the whole picture
+  comes up at once, nothing travelling across it: the deepest shadows first
+  and faint, then the middle tones, the palest — haze, sky, snow — last,
+  about ten seconds in. It is `brightness(var(--develop))` in front of the
+  band's own filter, `--develop` a registered property eased from 3.4 to 1;
+  that is why `--horizon-filter-paper` is `contrast(1)` on paper and not
+  `none`, which a filter list cannot hold. It was a plain three-second
+  fade-in, which brings every tone up together; a prototype that swept a
+  front across the picture along a map of its tones was called cheap and
+  obvious, and the poet asked for slower, subtler and more organic. Do not
+  bring back anything that moves across the print. It stays developed. As the band crosses the screen the photograph
   rises a few percent inside it (`animation-timeline: view()`, so no script and
   nothing where a browser cannot do it). A resting mouse turns the view a degree
   along the line and brings the print up a little — fine pointers only,
@@ -785,6 +802,44 @@ fails a file that is not recorded there.
   light through its branches goes to white flecks (Watkins's Merced, since
   retired). Check a new one on a phone, which shows the whole height of the
   file and therefore all of its sky.
+- **An even fade on an uneven picture is the thing the poet dislikes most.**
+  Their words, December 2026: they hate it when an even fade is applied to an
+  uneven image. A level gradient across roots, a treeline or a city ends
+  thirty pictures the same way and reads as fog. The answer is not another
+  global fade, and not an effect (see above): it is an **edge** worked out for
+  the one photograph, baked into its file, and the CSS mask cut down to a 3%
+  guard. `scripts/horizon-edges.js` holds one recipe per edged horizon and
+  `prepare-horizon.js` applies it on its own whenever that name is prepared.
+  A recipe finds a **front** — traced by eye as points, or read off the
+  picture as the first row darker than a tone — that rounds off as it rises,
+  so a bump in a treeline is not extruded upward as a column. Above it the
+  picture either **develops** (a pixel survives while it is darker than a
+  threshold that rises with height, so the shadows reach highest and the pale
+  parts go to paper first) or is **lifted** (highlights to paper, darks held,
+  as `--lift` does but along the front instead of a level line). What is kept
+  is then cleaned to **one edge**: the body joined to the foot of the print,
+  its holes filled, islands of shadow standing in the paper removed. Passes can
+  be laid together, darker wins. Seven so far. The first three were the poet's pick from a
+  sheet of options: Atlas's roots develop up to one outline and their own
+  contours are drawn on in the paper above it, like the map of the ground they
+  stand in; Home Alone's Broads end hard on their treeline and the far fields
+  keep their haze beside it; The Economy's city is lifted along its own
+  roofline. Then four more, guessed on the poet's behalf the same day and to
+  be confirmed: Circling Figures' snow goes to the paper everywhere (one pass)
+  while the trees above the long path thin out with height (a second pass
+  that is met, `merge: 'lighter'`, rather than added); The Gesture's rock is
+  found by its grain, because O'Sullivan's sky is the grey of its shaded
+  faces (`by: 'texture'` on the front, with `hold` so a scratch in the sky is
+  not taken for stone); The Carpenter's log jam ends on its own far edge; and
+  Song's leaf, turned level (`--rotate`), is found by its veins and cut on its
+  teeth. A pass can also develop by sharpness instead of darkness
+  (`by: 'texture'` on the pass), which separates a subject the lens had in
+  focus from a soft background paler or darker than it; and `edge.sides`
+  treats paper touching the side of a print as open rather than a hole to
+  fill. Marked `edge` in `src/horizons.js`, seated like a `paper` horizon,
+  and `verify` fails an edge horizon without a recipe or a recipe without the
+  flag. **The remaining horizons still take the level mask**, and each should
+  get its own edge in time rather than a shared one.
 - **Soft cloud can be kept on paper, if the lift is keyed to the real line.**
   Love Outside Poems' sky came out as a grey slab with a ruled top, and the
   poet asked for the clouds to be catered to. Its line had been recorded at

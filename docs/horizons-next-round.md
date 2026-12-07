@@ -54,3 +54,50 @@ Any new picture goes through `scripts/prepare-horizon.js`, is recorded in
 `public/horizons/README.md`, and is checked on a laptop and a phone in both
 modes before it ships. See the horizons section of CLAUDE.md for `line`,
 `top`, `paper`, and why the opening only takes still water.
+
+## The poet's answers, 7 December 2026
+
+Given against a review sheet of options, laptop and phone in both modes. The
+rule behind every answer: an even fade on an uneven picture is wrong, and each
+horizon should end along its own shapes (see the horizons section of
+CLAUDE.md, and `scripts/horizon-edges.js`).
+
+| | Poem | Answer | Where it stands |
+|---|---|---|---|
+| 1 | Atlas | Its own map | Built: roots develop to one outline, their contours drawn in the paper above |
+| 2 | Home Alone | Treeline with distance | Built: ends on its trees, far fields keep their haze |
+| 3 | The develop animation | Maybe, but slower, subtler, more organic, less obvious | To redo |
+| 4 | Brahmanda | Keep Apollo 8 | Answered question 1 above: not too famous |
+| 5 | The Economy | Muybridge's San Francisco, 1878 | Built, edged along its roofline; Stieglitz's rail yard stays in the index pool |
+| 6 | Circling Figures | Hates the fade | New edge for Madison Square to offer |
+| 7 | Summer | Keep | Answered question 3: not too literal |
+| 8 | The Gesture | Change | New picture or crop to offer |
+| 9 | The Carpenter | Change | New picture or crop to offer |
+| 10 | New Orleans | Keep as is | Answered question 6 for it: faint is right |
+| 11 | Song | Change the picture | New picture to offer |
+| 12 | The opening | Not sure | Show every still water side by side |
+
+Every other horizon still takes the level mask and should get its own edge in
+time, one picture at a time, with the poet choosing.
+
+## Round two, guessed 7 December 2026 — to confirm
+
+The poet asked for best guesses to be shipped and talked over the next day.
+The review sheet for this round (laptop, phone, light, dark for each option)
+was built in a scratch copy of the site and is not in the repo; the choices
+it offered, and the guess taken, were:
+
+| Poem | Options offered | Shipped |
+|---|---|---|
+| Circling Figures | Coburn's Octopus with the snow gone to the paper | That |
+| The Gesture | O'Sullivan's Inscription Rock, 1873 | That |
+| The Carpenter | Le Gray's beech standing whole (cut by what was in focus); a log jam on the Connecticut River | The log jam: it holds in all four views, where a laptop band only shows the beech's crown |
+| Song | Talbot's leaf, c. 1839, its upper half; Anna Atkins's ferns, 1840s | Talbot's leaf |
+| The develop | The whole print at once, shadows first, about ten seconds | That |
+| The opening | One of the seven still waters, or all seven at random | All seven, unchanged |
+
+Not shipped, and worth showing again if a guess is turned down: the beech
+(`Gustave Le Gray, Beech Tree, Forest of Fontainebleau, c. 1856, NGA 92223`,
+CC0), which the edge script can already cut with a texture pass, and the
+Atkins ferns (`Anna Atkins, Ferns. Specimen of Cyanotype, 1840s, NGA 136477`,
+CC0), negated and cut as silhouettes.

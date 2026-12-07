@@ -172,7 +172,9 @@
      dark into the dark ground and the land comes up pale into the pale band. */
   --horizon-blend:     multiply;
   --horizon-filter:    contrast(0.86);
-  --horizon-filter-paper: none;
+  /* contrast(1) and not none: the band writes a brightness() in front of it
+     while the print develops, and a filter list cannot hold `none`. */
+  --horizon-filter-paper: contrast(1);
   --horizon-ink:       0.6;
   --horizon-ink-held:  0.74;
   --horizon-grain:     0.45;

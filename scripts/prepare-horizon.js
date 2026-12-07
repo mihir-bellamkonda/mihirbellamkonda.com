@@ -11,17 +11,24 @@
  * black point and white point as every other horizon, so photographs taken
  * from 1856 to 1968 read as one roll of film.
  *
- *   node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]
+ *   node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--rotate <deg>] [--negate] [--lift <line>]
  *
  *   --crop l,t,w,h   the rectangle to keep, in source pixels. Take the band
  *                    around the horizon itself — sky above, ground below — at
  *                    roughly 2.2 : 1. Wider screens see less of its height,
  *                    never more of its width, so whatever the band is about
  *                    has to be near the horizon line.
+ *   --rotate <deg>   turn it clockwise first, for a subject lying at an
+ *                    angle on its sheet; the crop is then in turned pixels
  *   --negate         for a negative
  *   --lift <line>    lift a clear sky to the paper (see liftSky below), with
  *                    the horizon line as src/horizons.js records it. Only for
  *                    a horizon marked `paper` there.
+ *
+ * A horizon with a recipe in scripts/horizon-edges.js is cut along its own
+ * shapes as well, with no flag: the recipe is its, and preparing it without
+ * the recipe would put back the level fade it was given one to escape. Those
+ * are marked `edge` in src/horizons.js.
  *
  * The result lands in public/horizons/<name>.webp. `npm run verify` checks
  * every horizon src/horizons.js names against the same standard this writes.
@@ -36,6 +43,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import sharp from 'sharp';
+import { EDGES, cutEdge } from './horizon-edges.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -61,6 +69,10 @@ function percentile(histogram, total, share) {
 
 export async function prepareHorizon(source, destination, options = {}) {
   let pipe = sharp(source);
+  // Turned before it is cropped, so the crop is in the turned picture's
+  // pixels. The corners a turn opens are filled with a mid grey, which the
+  // stretch below ignores and an edge recipe cuts away.
+  if (options.rotate) pipe = pipe.rotate(options.rotate, { background: { r: 109, g: 109, b: 109 } });
   if (options.crop) pipe = pipe.extract(options.crop);
   if (options.negate) pipe = pipe.negate({ alpha: false });
   // Softened a little before it is stretched. The archive scans carry their
@@ -93,8 +105,25 @@ export async function prepareHorizon(source, destination, options = {}) {
   }
 
   const sky = typeof options.lift === 'number' ? liftSky(out, width, height, options.lift) : null;
+  const print = options.edge ? await cutEdge(out, width, height, options.edge) : out;
+  // The stretch is taken before the cut, and a cut can take the darkest
+  // thing in the crop away with it: Talbot's mount, negated, was the black of
+  // his leaf's picture, and the leaf left behind reached only 56. So after a
+  // cut the darks are taken down to the house black again, from what
+  // survived, with the paper's white held where it is.
+  if (options.edge) {
+    const cutHistogram = new Uint32Array(256);
+    for (let i = 0; i < total; i++) cutHistogram[print[i]]++;
+    const floor = percentile(cutHistogram, total, CLIP);
+    if (floor > HORIZON_BLACK + 2) {
+      const reach = (255 - HORIZON_BLACK) / (255 - floor);
+      for (let i = 0; i < total; i++) {
+        print[i] = Math.max(0, Math.min(255, Math.round(HORIZON_BLACK + (print[i] - floor) * reach)));
+      }
+    }
+  }
 
-  await sharp(out, { raw: { width, height, channels: 1 } })
+  await sharp(print, { raw: { width, height, channels: 1 } })
     .webp({ quality: 64, smartSubsample: true })
     .toFile(destination);
 
@@ -174,7 +203,7 @@ export function liftSky(grey, width, height, line) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [source, name, ...rest] = process.argv.slice(2);
   if (!source || !name) {
-    console.error('usage: node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--negate] [--lift <line>]');
+    console.error('usage: node scripts/prepare-horizon.js <source> <name> --crop l,t,w,h [--rotate <deg>] [--negate] [--lift <line>]');
     process.exit(1);
   }
 
@@ -185,11 +214,15 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       options.crop = { left, top, width, height };
     } else if (rest[i] === '--negate') options.negate = true;
     else if (rest[i] === '--lift') options.lift = Number(rest[++i]);
+    else if (rest[i] === '--rotate') options.rotate = Number(rest[++i]);
   }
   if ('lift' in options && !(options.lift > 0 && options.lift < 1)) {
     console.error('--lift takes the horizon line, a share of the height between 0 and 1');
     process.exit(1);
   }
+
+  const bare = name.replace(/\.webp$/, '');
+  if (EDGES[bare]) options.edge = EDGES[bare];
 
   const folder = path.join(root, 'public/horizons');
   fs.mkdirSync(folder, { recursive: true });
@@ -199,5 +232,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(`${path.relative(root, destination)} — ${result.width}×${result.height}, ${size} kB`);
   console.log(`  stretched ${result.low}–${result.high} onto ${HORIZON_BLACK}–${HORIZON_WHITE}`);
   if (result.sky !== null) console.log(`  sky lifted from ${result.sky} to the paper`);
+  if (options.edge) console.log(`  cut along its own shapes (scripts/horizon-edges.js); mark it edge in src/horizons.js`);
   console.log(`  record where it came from and what was cropped away in public/horizons/README.md`);
 }

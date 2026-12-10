@@ -87,7 +87,7 @@ function signatureSvg(poem) {
     maxLines: 6
   });
   const ink = {
-    mark: '#23211c',
+    mark: '#22211f',
     green: '#1f4a34',
     rust: '#703124',
     navy: '#303057'
@@ -157,15 +157,15 @@ async function cardImage(poem, index) {
     <defs>
       <clipPath id="study"><path d="M612 34 L1182 0 L1200 552 L1108 630 L650 604 Z"/></clipPath>
       <linearGradient id="veil" x1="0" x2="1">
-        <stop offset="0" stop-color="#f2efe6" stop-opacity="1"/>
-        <stop offset="0.35" stop-color="#f2efe6" stop-opacity="0.9"/>
-        <stop offset="1" stop-color="#f2efe6" stop-opacity="0.25"/>
+        <stop offset="0" stop-color="#f0efea" stop-opacity="1"/>
+        <stop offset="0.35" stop-color="#f0efea" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#f0efea" stop-opacity="0.25"/>
       </linearGradient>
     </defs>
-    <rect width="1200" height="630" fill="#f2efe6"/>
+    <rect width="1200" height="630" fill="#f0efea"/>
     ${image ? `<image href="${image}" x="570" y="0" width="690" height="630" preserveAspectRatio="xMidYMid slice" opacity="0.23" clip-path="url(#study)"/>` : ''}
     <rect x="505" width="695" height="630" fill="url(#veil)"/>
-    <path d="M594 0 L621 630" stroke="#d5d0c2" stroke-width="1" opacity="0.82"/>
+    <path d="M594 0 L621 630" stroke="#d3d0c9" stroke-width="1" opacity="0.82"/>
     <g>${signatureSvg(poem)}</g>
     <path d="M78 79 H119" stroke="#1f4a34" stroke-width="2"/>
   </svg>`;
@@ -182,14 +182,14 @@ async function cardImage(poem, index) {
       lines.join('\n'),
       fonts.display,
       fontSize,
-      '#23211c',
+      '#22211f',
       { left: 78, top: Math.round(titleY - fontSize * 0.8), spacing: lineHeight - fontSize }
     ),
     await textLayer(
       'Mihir Bellamkonda',
       fonts.text,
       22,
-      '#23211c',
+      '#22211f',
       { left: 78, top: 510 }
     ),
     await textLayer(

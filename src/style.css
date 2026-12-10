@@ -132,20 +132,20 @@
 
 :root {
   /* band A — the ground a poem sits on */
-  --a-bg:    #F2EFE6;
-  --a-ink:   #23211C;
-  --a-ink-2: #6A665C;
+  --a-bg:    #F0EFEA;
+  --a-ink:   #22211F;
+  --a-ink-2: #686661;
   /* Small chrome remains quiet through size and spacing; its ink still needs
      to be readable against the paper. */
-  --a-faint: #6A665C;
-  --a-hair:  #D5D0C2;
+  --a-faint: #686661;
+  --a-hair:  #D3D0C9;
 
   /* band B — the hard block beneath it */
-  --b-bg:    #1D1B18;
-  --b-ink:   #EDE9DE;
-  --b-ink-2: #A29C8E;
-  --b-faint: #A29C8E;
-  --b-hair:  #35322C;
+  --b-bg:    #1C1B1A;
+  --b-ink:   #EBE9E4;
+  --b-ink-2: #9F9C95;
+  --b-faint: #9F9C95;
+  --b-hair:  #34322F;
 
   --accent:   #1F4A34;
   --accent-2: #2E6B4B;
@@ -160,7 +160,7 @@
      21.2 and lightness +8.5 above the mark, where green is 16.4 and +8.3 and
      rust 20.7 and +8.5 — measured as painted, at the alpha the pen leaves
      rather than at full strength. */
-  --i-mark:  35, 33, 28;
+  --i-mark:  34, 33, 31;
   --i-green: 26, 74, 52;
   --i-rust:  112, 49, 36;
   --i-navy:  45, 63, 120;
@@ -186,22 +186,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --a-bg:    #1B1A16;
-    --a-ink:   #E6E2D6;
-    --a-ink-2: #A5A093;
-    --a-faint: #A5A093;
-    --a-hair:  #33302A;
+    --a-bg:    #1A1A18;
+    --a-ink:   #E4E2DC;
+    --a-ink-2: #A3A09A;
+    --a-faint: #A3A09A;
+    --a-hair:  #32302D;
 
-    --b-bg:    #E9E5DA;
-    --b-ink:   #23211C;
-    --b-ink-2: #6A665C;
-    --b-faint: #6A665C;
-    --b-hair:  #CFC9BA;
+    --b-bg:    #E7E5E0;
+    --b-ink:   #22211F;
+    --b-ink-2: #686661;
+    --b-faint: #686661;
+    --b-hair:  #CCC9C2;
 
     --accent:   #6FA98A;
     --accent-2: #8CC0A3;
 
-    --i-mark:  230, 226, 214;
+    --i-mark:  228, 226, 220;
     --i-green: 122, 176, 142;
     --i-rust:  184, 103, 78;
     --i-navy:  112, 134, 202;
@@ -216,22 +216,22 @@
 }
 
 :root[data-theme="dark"] {
-  --a-bg:    #1B1A16;
-  --a-ink:   #E6E2D6;
-  --a-ink-2: #A5A093;
-  --a-faint: #A5A093;
-  --a-hair:  #33302A;
+  --a-bg:    #1A1A18;
+  --a-ink:   #E4E2DC;
+  --a-ink-2: #A3A09A;
+  --a-faint: #A3A09A;
+  --a-hair:  #32302D;
 
-  --b-bg:    #E9E5DA;
-  --b-ink:   #23211C;
-  --b-ink-2: #6A665C;
-  --b-faint: #6A665C;
-  --b-hair:  #CFC9BA;
+  --b-bg:    #E7E5E0;
+  --b-ink:   #22211F;
+  --b-ink-2: #686661;
+  --b-faint: #686661;
+  --b-hair:  #CCC9C2;
 
   --accent:   #6FA98A;
   --accent-2: #8CC0A3;
 
-  --i-mark:  230, 226, 214;
+  --i-mark:  228, 226, 220;
   --i-green: 122, 176, 142;
   --i-rust:  184, 103, 78;
   --i-navy:  112, 134, 202;

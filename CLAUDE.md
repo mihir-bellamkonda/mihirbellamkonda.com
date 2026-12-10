@@ -149,10 +149,19 @@ leaves an unclosed asterisk on every line and prints the asterisks literally.
 
 ## Design
 
-Bone `#F2EFE6` ground, graphite `#23211C` ink, deep green `#1F4A34` accent, against a
-second band `#1D1B18`. Dark mode is a **negative, not a dimming** — the two bands
+Bone `#F0EFEA` ground, graphite `#22211F` ink, deep green `#1F4A34` accent, against a
+second band `#1C1B1A`. Dark mode is a **negative, not a dimming** — the two bands
 trade places. All colour lives in `src/style.css` as tokens; components never
 hard-code a colour.
+
+**The neutrals were cooled in December 2026.** The poet found the whole tone
+a bit too sepia — bone, graphite and the grey photographs multiplied into
+them all leaned brown. Every neutral token, in both themes, kept its OKLCH
+lightness and hue and lost half its chroma (bone went from 0.012 to 0.006),
+so no contrast moved and the paper is still faintly warm rather than grey.
+The accents and the asemic inks were left alone. Three copies live outside
+the stylesheet and moved with it: the favicon's ground, the social cards in
+`build-social-images.js`, and the printed index rules in `PoemsListPage.vue`.
 
 Faces: **Sorts Mill Goudy** display, **Spectral** verse, **Sligoil Micro** for the
 small catalogue chrome.

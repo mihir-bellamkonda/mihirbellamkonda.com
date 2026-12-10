@@ -99,6 +99,8 @@ src/components/
 src/collage-studies.js            which found material sits under which poem
 src/specimen-vocabulary.js        the curated four words per poem
 src/horizons.js                   which landscape ends which page, and where its horizon sits
+src/bio.js                        the opening paragraph, in pieces
+src/falling-bio.js                when and in what order the bio's words come off
 src/style.css                     design tokens only
 scripts/prepare-plate.js          a found photograph -> a plate, in the house treatment
 scripts/prepare-horizon.js        a found landscape -> a horizon, in the house treatment
@@ -904,6 +906,73 @@ size 22 against the narrowest the box gets (9rem, 144px), nine letters is the
 most that fits — `lawnmower` lands exactly on it — and ten overflows. Four is
 the floor, below which there is not enough mark to look at. That leaves 1048 of
 the book's 1292 distinct words.
+
+**Left open, the bio comes off the page** until the page says only the name.
+Asked for by the poet in December 2026, with Brooklyn named as the word most
+likely to go. Nothing moves for the first twenty to thirty seconds, which is
+longer than the paragraph takes to read; then one piece at a time works
+loose, tilts on the corner it is still stuck by, and falls off the foot of the
+screen. Two minutes from arrival the last one goes. It was first set to five,
+the plate's sitting; the poet asked for it compressed a fair bit — a reader on
+the opening is on their way in — and then a touch faster once it starts, so
+the first word waits as it did and everything after it is quicker. The
+ease-in is the plate's: a few pieces in the first forty seconds, the last
+twenty seconds about a third of the paragraph.
+
+- **Words fall like leaves, not stones.** The first version dropped each
+  word with distance going as the square of time and spun it as it went; the
+  poet asked for leaves, rocking slightly back and forth as though meeting
+  fluid mechanics. `fallMotion()` now models drag — a word comes up to its own
+  falling speed and holds it — and a pendulum sway: side to side, tilting
+  with the swing, lifting a little at each end of it. No easing curve can go
+  from side to side, so the path is computed and sampled into keyframes every
+  50ms. Once it lets go a word turns about its own middle; the working loose
+  before that is written as a turn about the middle plus the shift that makes
+  it a turn about the corner, so nothing jumps at the hand-over.
+- **Heavier words fall faster.** The poet's words. A word's `heft` is its
+  letters over six, from a quarter for "a" to three for "Variant Literature";
+  a mark is 0.2, lighter than any word. Heavy words reach a higher speed, take
+  longer to reach it and rock less: at the same height "Variant Literature"
+  is gone in about four seconds and a comma takes about nine, swinging the
+  widest.
+- **Punctuation falls separately.** Also the poet's. A mark that closes or
+  opens a word is its own piece with its own place in the order, so Brooklyn
+  can go and leave its full stop standing. The point in "St. Lawrence" stays
+  with the abbreviation, the @ with the handle, and an apostrophe at the end
+  of a word is never taken, since it is usually a possessive. The pieces are
+  joined with nothing between them, so the paragraph wraps exactly as before.
+- **A falling word keeps its ink.** It was first drawn fading as it fell, and
+  the poet did not like the fade. It now falls with all its ink until it has
+  cleared the window, and is set at no opacity only then, off screen. Do not
+  bring the fade back: a word that dissolves has been rubbed out, and these
+  have come unstuck.
+- **The closing sentence is "All of this is true."** It was "They are honored
+  to be read." until December 2026, when the poet chose the new one from five
+  options drawn from about seventy real contributor notes and poets' own bios.
+  Read on arrival it is a plain claim; two minutes later the page has made it
+  a question.
+- **The paragraph never closes up.** A fallen word keeps its box at no
+  opacity, so nothing else on the page moves and the hole stays where the word
+  was. A screen reader still has the whole bio, and a fallen link comes back
+  into its place while it holds keyboard focus.
+- **The order is drawn fresh each visit**, the name page's licence. Every word
+  runs an exponential clock at its own rate and they leave in the order the
+  clocks ring. `PRONE` in `falling-bio.js` names the quick ones: Brooklyn at
+  250 against 1 (first about three visits in four, nearly always in the first
+  two), then the platforms, the handle, "based", the prize and "elsewhere".
+  `hold` in `src/bio.js` marks "Mihir Bellamkonda is a poet", which hangs on
+  last and then goes too. Punctuation runs at 1, like any other word.
+- **Words are plain inline text until they fall.** Made inline blocks, some
+  screen readers step through a paragraph word by word, so only a falling
+  word becomes a block, for the transform. `.about-page` is `overflow: clip`
+  because a word swinging and turning near the foot of a phone would
+  otherwise widen or lengthen the page for a second.
+- A hidden tab stops the clock, reduced motion keeps the bio whole, and a
+  reload brings it all back. In development `?fall=20` runs the clock twenty
+  times over; it is not in the production build.
+- The bio is data in `src/bio.js`, one piece per run of text or link, so that
+  each word can be its own box. The no-JavaScript copy in `build-pages.js` is
+  still written out by hand and has to be changed with it.
 
 ## The hidden page
 

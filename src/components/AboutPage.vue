@@ -9,22 +9,30 @@
       <main class="opening" id="main" tabindex="-1">
         <h1 data-page-heading tabindex="-1"><a class="name-link" href="/poems/">Mihir Bellamkonda</a></h1>
 
+        <!-- Every word is its own box, so that it can come off the page on
+             its own (`falling-bio.js`). The tags inside each word run on
+             without whitespace on purpose: a space there would be a space on
+             the page. -->
         <p class="bio">
-          Mihir Bellamkonda is a poet based in Brooklyn. They were a finalist for Black Lawrence
-          Press's St.&nbsp;Lawrence Book Award, and their work appears in Oxford&nbsp;Poetry,
-          Nashville&nbsp;Review, The&nbsp;Offing, Variant&nbsp;Literature, and elsewhere. They can
-          be found on
-          <a href="https://x.com/MihirWords" rel="me noopener" target="_blank">Twitter</a>
-          and
-          <a href="https://www.instagram.com/mihirwords/" rel="me noopener" target="_blank">Instagram</a>
-          as @MihirWords, or reached by
-          <a
-            :href="mailHref"
-            @pointerenter="revealMail"
-            @focus="revealMail"
-            @touchstart.passive="revealMail"
-            @click="revealMail"
-          >email</a>. They are honored to be read.
+          <template v-for="(word, i) in words" :key="i">
+            <span
+              :ref="el => { wordEls[i] = el; }"
+              class="word"
+              :class="fallen[i]"
+            ><template v-for="(part, j) in word.parts" :key="j"><a
+              v-if="part.mail"
+              :href="mailHref"
+              @pointerenter="revealMail"
+              @focus="revealMail"
+              @touchstart.passive="revealMail"
+              @click="revealMail"
+            >{{ part.text }}</a><a
+              v-else-if="part.href"
+              :href="part.href"
+              rel="me noopener"
+              target="_blank"
+            >{{ part.text }}</a><template v-else>{{ part.text }}</template></template></span>{{ word.after }}
+          </template>
         </p>
 
         <p class="enter"><a href="/poems/">read poems →</a></p>
@@ -87,12 +95,15 @@
 </template>
 
 <script setup>
-import { defineAsyncComponent, ref } from 'vue';
+import { defineAsyncComponent, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import FooterNav from './FooterNav.vue';
 import AsemicMarks from './AsemicMarks.vue';
 import HorizonBand from './HorizonBand.vue';
 import poems from '../poems.json';
 import { horizonForOpening } from '../horizons.js';
+import { BIO } from '../bio.js';
+import { bioWords, createFall, fallMotion } from '../falling-bio.js';
+import { prefersReducedMotion } from '../motion.js';
 
 const horizon = horizonForOpening();
 
@@ -144,6 +155,63 @@ const mailHref = ref('#email');
 function revealMail() {
   mailHref.value = 'mailto:' + MAILBOX.join('@');
 }
+
+/**
+ * Left open, the bio lets go of its words until the page says only the name.
+ * The when and the which are in `falling-bio.js`; this is the drawing.
+ *
+ * A falling word is animated where it stands and then left in place at no
+ * opacity, so the paragraph never reflows round the hole and a screen reader
+ * still has the whole bio. A link that has fallen comes back into its place
+ * while it holds the keyboard's focus, rather than being an invisible stop.
+ *
+ * Each word falls until its top edge has cleared the foot of the window, and
+ * `fallMotion` adds whatever its turn and its last swing could lift it by, so
+ * it is only set at no opacity once it is off screen, where the change cannot
+ * be seen. The page clips whatever passes its own foot, so a fall never
+ * lengthens it.
+ */
+const words = bioWords(BIO);
+const wordEls = [];
+const fallen = reactive(words.map(() => ''));
+const landing = [];
+let fall = null;
+
+// In development, `?fall=20` runs the clock twenty times over, to watch it
+// without sitting for five minutes. The words themselves fall at their own
+// speed either way.
+const pace = import.meta.env.DEV
+  ? Number(new URLSearchParams(window.location.search).get('fall')) || 1
+  : 1;
+
+function letGo(index) {
+  const el = wordEls[index];
+  if (!el) return;
+
+  const box = el.getBoundingClientRect();
+  const drop = Math.min(1600, Math.max(160, window.innerHeight - box.top + 12));
+  const motion = fallMotion(drop, { width: box.width, height: box.height, heft: words[index].heft });
+
+  fallen[index] = 'falling';
+  el.style.transformOrigin = motion.origin;
+  const animation = el.animate?.(motion.keyframes, { duration: motion.duration, fill: 'forwards' });
+
+  landing.push(setTimeout(() => {
+    fallen[index] = 'gone';
+    animation?.cancel();
+    el.style.transformOrigin = '';
+  }, animation ? motion.duration : 0));
+}
+
+onMounted(() => {
+  if (prefersReducedMotion()) return;
+  fall = createFall({ words, fall: letGo, pace });
+});
+
+onBeforeUnmount(() => {
+  fall?.stop();
+  landing.forEach(clearTimeout);
+});
 </script>
 
 <style scoped>
@@ -154,6 +222,11 @@ function revealMail() {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* A falling word drifts sideways and turns about one corner, so its free
+     end swings past wherever it lands. Near the foot of a phone that would
+     widen or lengthen the page for the second it takes to fall. `clip`, not
+     `hidden`, so nothing here becomes a scroller. */
+  overflow: clip;
 }
 
 .inner {
@@ -243,6 +316,29 @@ function revealMail() {
 .bio a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+/* At rest a word is plain inline text, so the paragraph wraps and is read
+   aloud exactly as one run of prose; made a block each, some screen readers
+   step through a bio word by word. Only a word that is falling becomes an
+   inline block, because an inline box cannot take a transform, and a single
+   word is the same width either way, so the line does not move when it does. */
+.word.falling {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.word.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.word.gone:focus-within {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .enter {

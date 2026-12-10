@@ -38,6 +38,31 @@ test('opening, index, and a poem remain reachable', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(first.title);
 });
 
+test('left open, the bio lets go of its words until only the name is left', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  const words = page.locator('.bio .word');
+  const count = await words.count();
+  expect(count).toBeGreaterThan(20);
+
+  await page.clock.runFor(15_000);
+  await expect(page.locator('.bio .word.falling, .bio .word.gone'), 'nothing goes while the bio is being read').toHaveCount(0);
+
+  await page.clock.runFor(5 * 60_000);
+  await expect(page.locator('.bio .word.gone')).toHaveCount(count);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mihir Bellamkonda');
+  await expect(page.locator('.bio')).toContainText('Brooklyn');
+  await fits(page);
+});
+
+test('a reader who asked for less movement keeps the whole bio', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install();
+  await page.goto('/');
+  await page.clock.runFor(6 * 60_000);
+  await expect(page.locator('.bio .word.falling, .bio .word.gone')).toHaveCount(0);
+});
+
 test.describe('every poem', () => {
   test.use({ reducedMotion: 'reduce' });
   for (const poem of poems) {

@@ -24,9 +24,9 @@
  * echo the poem has to be read to hear. Summer, which sings "This land is your
  * land", ends on Lange's tractored-out farm of 1938; My Mentorship Problem,
  * whose mentor reaches for Goethe, ends on Vesuvius, which Goethe climbed
- * three times; The Carpenter, whose children might one day be "only stock in
- * the back", on a river jammed with cut logs; Brahmanda, which ends the world on an egg, on the
- * earth rising over the moon. Nothing in a band illustrates a line.
+ * three times; Shepherd, who loves the cold and cannot love the southern
+ * heat, on a high pass looking down into a desert valley; Brahmanda, which
+ * ends the world on an egg, on the earth rising over the moon. Nothing in a band illustrates a line.
  *
  * The index draws one at random on each visit, and the opening draws from
  * the still waters in OPENING — the same licence the name page's corner word
@@ -130,33 +130,29 @@ export const HORIZONS = {
   'earthrise':         { line: 0.35, top: 0.12, paper: true }
 };
 
+// A poem taken out of the book takes its line here with it, and its horizon
+// stays in the library for the index. docs/withdrawn.md has what each poem
+// that left was ending on, for the day one comes back.
 const POEMS = {
-  'the-carpenter': 'log-jam',
   gaps: 'mount-sheridan',
   summer: 'tractored-out',
   'questions-and-answers': 'barren-range',
   'a-quiet-family': 'carnac',
   'love-outside-poems': 'rain-field',
-  'the-dinner-party': 'steam-cove',
   'mother-dreams-in-half-light': 'pond-moonlight',
   'in-of': 'geyser-pool',
   mercy: 'canyon-rim',
-  'new-orleans': 'solar-ocean',
-  'circling-figures': 'madison-square',
-  'the-horse': 'carson-dunes',
   brahmanda: 'earthrise',
   'thuragnosia-parable-of-the-man-blind-to-doors': 'aqua-claudia',
   'old-man-at-dinner': 'jackson-lake',
-  'the-economy': 'san-francisco',
-  'musician-s-daughter': 'sun-normandy',
   'the-gesture': 'inscription-rock',
-  'talking-to-waiter': 'owens-valley',
   'my-mentorship-problem': 'vesuvius',
-  song: 'talbot-leaf',
   'the-tailors': 'cotton-field',
   'home-alone': 'broads-river',
-  humility: 'rushy-shore',
-  atlas: 'saint-cloud-roots'
+  atlas: 'saint-cloud-roots',
+  'chief-marketing-officer': 'madison-square',
+  dream: 'solar-ocean',
+  shepherd: 'owens-valley'
 };
 
 // The opening draws from still water. A name and a paragraph sit over it and

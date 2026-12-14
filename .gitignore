@@ -24,3 +24,6 @@ yarn-error.log*
 # Browser check reports
 playwright-report/
 test-results/
+
+# Poems taken out of the book: kept on this machine, never in the public repo
+withdrawn/

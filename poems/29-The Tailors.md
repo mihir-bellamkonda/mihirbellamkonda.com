@@ -24,4 +24,4 @@ At night we dressed up for each other.
 Lost in the cottons and breaking silks.
 When I imagined your navel,
 I saw a perfect buttonhole,
-Then I saw a perfect button.
+then I saw a perfect button.

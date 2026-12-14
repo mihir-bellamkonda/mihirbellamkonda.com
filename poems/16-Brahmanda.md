@@ -13,7 +13,7 @@ my fingers, on the rim of my full cup, the cool of his belly, its tattoo of thym
 delicate fat, the herbs in the oil, the oil pooled on the bread, the children
 screaming the pigeons into flight in the square heart of the city, the cities
 themselves, shivering in the night like tamed stars, the stars themselves, winking
-though the distance, the scent of seawet hair in the staggering night—
+through the distance, the scent of seawet hair in the staggering night—
 
 All that I have found beautiful in my days I have eaten.
 Until nothing was left but the end of the world.

@@ -18,28 +18,21 @@ export const specimenVocabulary = {
   summer: ['coyotes', 'religion', 'rabbit', 'songbirds'],
   'thuragnosia-parable-of-the-man-blind-to-doors': ['diagnosis', 'cobalt', 'arches', 'knocking'],
   'questions-and-answers': ['quartz', 'water', 'sleeping', 'leaves'],
-  'the-dinner-party': ['alchemy', 'cicadas', 'whiskey', 'center'],
   'mother-dreams-in-half-light': ['sweetbad', 'starlings', 'hydrants', 'analemma'],
   'in-of': ['innervates', 'fish', 'sweetwater', 'pleasure'],
   mercy: ['kindness', 'bird', 'shovel', 'gravel'],
-  'new-orleans': ['multiplicity', 'river', 'guitar', 'consumption'],
-  'circling-figures': ['loop-de-loop', 'signs', 'pigeon', 'beginning'],
-  'the-horse': ['domesticity', 'rennet', 'marrow', 'distance'],
   brahmanda: ['egg', 'thyme', 'stars', 'oil'],
   'a-quiet-family': ['taxonomies', 'basalt', 'quartz', 'shale'],
   'old-man-at-dinner': ['forgiveness', 'violet', 'chamomile', 'apron'],
-  'the-carpenter': ['seashells', 'wood', 'evening', 'hands'],
-  'the-economy': ['roadkill', 'basement', 'boot', 'commute'],
   'love-outside-poems': ['wax', 'fox', 'plates', 'lobe'],
   atlas: ['horizon', 'beetles', 'starlings', 'molars'],
-  'musician-s-daughter': ['tuba', 'brass', 'glee', 'grace'],
   gaps: ['question', 'bicycle', 'breeze', 'birds'],
-  'talking-to-waiter': ['please', 'water', 'fries', 'perfect'],
   'my-mentorship-problem': ['cannibalism', 'volcanoes', 'textbook', 'sunlight'],
-  song: ['pleasure', 'jewel-red', 'kisses', 'distance'],
   'the-tailors': ['durability', 'hickory', 'buttonhole', 'scars'],
   'home-alone': ['petting', 'couch', 'kitchen', 'drying'],
-  humility: ['fictions', 'cabbage', 'vinegar', 'salt']
+  'chief-marketing-officer': ['faith', 'street', 'mug', 'money'],
+  dream: ['alive', 'honey', 'clay', 'clover'],
+  shepherd: ['vicious', 'pines', 'sheep', 'heat']
 };
 
 export function normalizeWords(value) {

@@ -57,8 +57,8 @@ test('the opening draws only from its own still waters', () => {
 });
 
 test('a poem keeps its horizon', () => {
-  const first = horizonForPoem('the-carpenter');
-  assert.deepEqual(horizonForPoem('the-carpenter'), first);
+  const first = horizonForPoem('a-quiet-family');
+  assert.deepEqual(horizonForPoem('a-quiet-family'), first);
   assert.equal(first.src, `/horizons/${first.name}.webp`);
   assert.equal(horizonForPoem('no-such-poem'), null);
   assert.equal(horizonForPoem(undefined), null);

@@ -83,6 +83,8 @@ npm run verify    # unit tests, build, and every release check
 
 ```
 poems/*.md                        source poems, filename sets order
+withdrawn/*.md                    poems taken out of the book; gitignored, local only
+docs/withdrawn.md                 what each withdrawn poem had, and how to bring one back
 scripts/build-poems.js            markdown -> src/poems.json (slug, path, url)
 scripts/build-pages.js            static HTML shell per poem + sitemap.xml
 src/asemic.js                     the mark generator
@@ -132,8 +134,9 @@ The poem. Blank lines separate stanzas.
 a poem sits in the book and changes whenever the order does. The plate's `MB / NN` is
 the number it was accessioned under and should not. It defaults to the digits the
 filename starts with; a poem that moves to a different place in the book keeps its
-number by naming `catalogue:` in the front matter. The Carpenter is first in the book
-and MB / 19 on its plate.
+number by naming `catalogue:` in the front matter. Gaps is first in the book and
+MB / 25 on its plate. A withdrawn poem keeps its number too, and gets it back if it
+returns.
 
 **Capitalisation.** A line begins with a capital only when it begins a sentence.
 A line that continues a sentence — across a line break or a stanza break — starts
@@ -889,8 +892,26 @@ would go on the index, and prints `unpublished 2025` on the poem page instead of
 `first published`. `verify-site.js` fails if such a poem also names a venue or a
 venue URL, or if it has no date — the year is the only provenance it has.
 
+**An unpublished poem on the site is one the poet is not sending out.** Most
+journals count a personal website as publication, and this repository is
+public, so a poem posted here, or even committed here, is spent as a
+submission. A poem that is going out stays out of `poems/` and out of git until
+it has been taken, and then comes back with its venue. In December 2026 the
+book went from twenty-six poems to sixteen on that rule, plus a few cuts for
+quality. The ten that left are in `withdrawn/`, which is gitignored, and
+`docs/withdrawn.md` records each one's plate, horizon, four words and MB
+number, and how to put it back. Their old pages 404 now, which is correct.
+Later that month three came in from the October and November workspaces —
+Chief Marketing Officer, Dream and Shepherd, which the poet chose not to
+send — and took over three of the withdrawn poems' plates and horizons,
+bringing the book to nineteen. Before any poem goes in, search the poet's
+Drive for a phrase from it: a poem in a journal packet, a contest entry or a
+manuscript is going out. Ask before adding an unpublished poem: it is the
+poet's call whether a poem is one they will never send.
+
 The index previews the first line of **verse**, skipping a leading section
-header, so New Orleans shows its first line rather than `1. River`.
+header, so a poem that opens on one (New Orleans did, on `1. River`) shows a
+line of the poem rather than the header.
 
 The rules between index rows are **drawn, not declared** — `DrawnRule.vue` over
 `ruleMarks()`, one seeded line per row, allowed to wobble, to lift once, and to

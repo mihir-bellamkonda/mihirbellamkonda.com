@@ -38,6 +38,13 @@ control notifications. There is no separate email or messaging integration.
 Browser failures retain traces, screenshots, and a report for 14 days. A failure
 after publication is reported, but does not automatically roll back the site.
 
+The deploy step retries twice, after 30 and then 90 more seconds, when it cannot
+find the site's upload: GitHub's list of a run's artifacts can lag an upload,
+and the step then fails having deployed nothing (actions/deploy-pages#451). If
+all three attempts fail, do not re-run the job, which uploads a second artifact
+of the same name and fails on that instead. Start a new run of "Deploy to
+GitHub Pages" from the Actions tab.
+
 The link check identifies missing pages, server errors, and network failures.
 Authentication, bot protection, and rate limits are explicitly reported as
 restricted; these responses do not establish that the article is still present.

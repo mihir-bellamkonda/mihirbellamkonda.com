@@ -28,10 +28,6 @@ const studies = {
     kind: 'field', focus: '50% 62%',
     primary: '/collage/reflected-trees.webp', secondary: '/collage/ripple-rings.svg'
   },
-  'the-dinner-party': {
-    kind: 'field', focus: '46% 50%',
-    primary: '/collage/open-door.webp', secondary: '/collage/plumb-lines.svg'
-  },
   'mother-dreams-in-half-light': {
     kind: 'form',
     primary: '/collage/night-fountain.webp', secondary: '/collage/hatch-field.svg'
@@ -43,18 +39,6 @@ const studies = {
   mercy: {
     kind: 'field', focus: '50% 54%',
     primary: '/collage/winter-stand.webp', secondary: '/collage/pulse-trace.svg'
-  },
-  'new-orleans': {
-    kind: 'field', focus: '50% 54%',
-    primary: '/collage/river-flood.webp', secondary: '/collage/strata-contours.svg'
-  },
-  'circling-figures': {
-    kind: 'form',
-    primary: '/collage/lightning-spiral.webp', secondary: '/collage/orbit-trace.svg'
-  },
-  'the-horse': {
-    kind: 'field', focus: '50% 48%',
-    primary: '/collage/horse-flank.webp', secondary: '/collage/pulse-trace.svg'
   },
   brahmanda: {
     kind: 'form',
@@ -68,14 +52,6 @@ const studies = {
     kind: 'form',
     primary: '/collage/vase-of-flowers.webp', secondary: '/collage/ripple-rings.svg'
   },
-  'the-carpenter': {
-    kind: 'field', focus: '50% 50%',
-    primary: '/collage/fir-rings.webp', secondary: '/collage/hatch-field.svg'
-  },
-  'the-economy': {
-    kind: 'field', focus: '50% 58%',
-    primary: '/collage/sutro-road.webp', secondary: '/collage/plumb-lines.svg'
-  },
   'love-outside-poems': {
     kind: 'field', focus: '50% 50%',
     primary: '/collage/oriel-window.webp', secondary: '/collage/pulse-trace.svg'
@@ -84,25 +60,13 @@ const studies = {
     kind: 'field', focus: '50% 52%',
     primary: '/collage/leaf-drapery.webp', secondary: '/collage/strata-contours.svg'
   },
-  'musician-s-daughter': {
-    kind: 'form',
-    primary: '/collage/le-tambour.webp', secondary: '/collage/orbit-trace.svg'
-  },
   gaps: {
     kind: 'field', focus: '50% 58%',
     primary: '/collage/empty-horizon.webp', secondary: '/collage/hatch-field.svg'
   },
-  'talking-to-waiter': {
-    kind: 'field', focus: '50% 52%',
-    primary: '/collage/garden-stairs.webp', secondary: '/collage/plumb-lines.svg'
-  },
   'my-mentorship-problem': {
     kind: 'field', focus: '50% 50%',
     primary: '/collage/snow-slope.webp', secondary: '/collage/strata-contours.svg'
-  },
-  song: {
-    kind: 'field', focus: '50% 44%',
-    primary: '/collage/dark-cloudbreak.webp', secondary: '/collage/ripple-rings.svg'
   },
   'the-tailors': {
     kind: 'form',
@@ -112,9 +76,17 @@ const studies = {
     kind: 'field', focus: '50% 54%',
     primary: '/collage/melting-square.webp', secondary: '/collage/pulse-trace.svg'
   },
-  humility: {
+  'chief-marketing-officer': {
+    kind: 'field', focus: '46% 50%',
+    primary: '/collage/open-door.webp', secondary: '/collage/plumb-lines.svg'
+  },
+  dream: {
+    kind: 'field', focus: '50% 52%',
+    primary: '/collage/garden-stairs.webp', secondary: '/collage/orbit-trace.svg'
+  },
+  shepherd: {
     kind: 'field', focus: '50% 48%',
-    primary: '/collage/plaster-doorway.webp', secondary: '/collage/hatch-field.svg'
+    primary: '/collage/plaster-doorway.webp', secondary: '/collage/plumb-lines.svg'
   }
 };
 

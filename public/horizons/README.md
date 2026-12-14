@@ -71,7 +71,7 @@ federal government is public domain in the United States.
   U.S. National Archives, NARA 519992, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Castle_Geyser_Cove,_Yellowstone_National_Park,%22_Wyoming,_1933_-_1942_-_NARA_-_519992.jpg
   From the 2000x1610 file, cropped to 0,483,2000×998; 2000x998, 83 kB. Horizon line at 0.78. Drawn whole from 0.55 down (`top`).
-  Ends *The Dinner Party*.
+  Ended *The Dinner Party* until the poem was withdrawn in December 2026; now drawn only on the index.
 
 - `rain-field.webp` — Ansel Adams, Corn Field, Indian Farm near Tuba City, Arizona, in Rain, 1941.
   U.S. National Archives, NARA 519987, made for the Department of the Interior; a federal work, public domain.
@@ -107,7 +107,7 @@ federal government is public domain in the United States.
   U.S. National Archives, NARA 519935, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Owens_Valley_from_Sawmill_Pass,_Kings_River_Canyon_(Proposed_as_a_national_park),%22_California,_1936.,_ca._1936_-_NARA_-_519935.jpg
   From the 2000x1447 file, cropped to 0,0,2000×912; 2000x912, 115 kB. Horizon line at 0.32. Sky lifted to the paper (`--lift 0.32`).
-  Ends *Talking to Waiter*.
+  Ends *Shepherd*. Ended *Talking to Waiter* until that poem was withdrawn in December 2026.
 
 - `fishing-cone.webp` — Ansel Adams, The Fishing Cone — Yellowstone Lake, Yellowstone National Park, Wyoming, 1933–42.
   U.S. National Archives, NARA 520002, made for the Department of the Interior; a federal work, public domain.
@@ -158,7 +158,7 @@ federal government is public domain in the United States.
   Cleveland Museum of Art, 1987.54; CC0 (Open Access).
   https://commons.wikimedia.org/wiki/File:Gustave_Le_Gray_-_An_Effect_of_the_Sun,_Normandy_-_1987.54_-_Cleveland_Museum_of_Art.jpg
   From the 3840x2939 file, cropped to 115,823,3610×1646; 2400x1094, 105 kB. Horizon line at 0.62.
-  Ends *Musician’s Daughter*. Also drawn on the opening.
+  Ended *Musician’s Daughter* until the poem was withdrawn in December 2026; now drawn on the index and the opening.
 
 - `mediterranean.webp` — Gustave Le Gray, Cloudy Sky, Mediterranean Sea, 1857.
   Public domain (Google Art Project reproduction).
@@ -170,7 +170,7 @@ federal government is public domain in the United States.
   Public domain (Google Art Project reproduction).
   https://commons.wikimedia.org/wiki/File:Gustave_Le_Gray_-_Solar_Effect_in_the_Clouds--Ocean_(Effet_de_soleil_dans_les_nuages--ocean)_-_Google_Art_Project.jpg
   From the 1920x1549 file, cropped to 96,387,1728×790; 1728x790, 130 kB. Horizon line at 0.62.
-  Ends *New Orleans*.
+  Ends *Dream*. Ended *New Orleans* until that poem was withdrawn in December 2026.
 
 - `shoshone.webp` — Timothy H. O'Sullivan, Shoshone Falls, Snake River, Idaho, 1874.
   National Gallery of Art, 92334; CC0 (Open Access).
@@ -209,7 +209,7 @@ The naturalistic and pictorialist photographers who argued photography into an a
   Public domain (Google Art Project reproduction).
   https://commons.wikimedia.org/wiki/File:Peter_Emerson_-_A_Rushy_Shore,_plate_XXXV_from_%22Life_and_Landscape_on_the_Norfolk_Broads%22_-_Google_Art_Project.jpg
   From the 3592x2341 file, cropped to 18,187,3556×1615; 2400x1090, 217 kB. Horizon line at 0.32. Drawn whole from 0.03 down (`top`).
-  Ends *Humility*.
+  Ended *Humility* until the poem was withdrawn in December 2026; now drawn only on the index.
 
 - `hand-of-man.webp` — Alfred Stieglitz, The Hand of Man, 1902.
   Public domain (Google Art Project reproduction).
@@ -222,7 +222,7 @@ The naturalistic and pictorialist photographers who argued photography into an a
   https://commons.wikimedia.org/wiki/File:Alvin_Langdon_Coburn_-_The_Octopus,_New_York_-_Google_Art_Project.jpg
   From the 3367x4465 file, cropped to 40,1786,3286×1540; 2400x1125, 58 kB. Horizon line at 0.60. Drawn whole from 0.24 down (`top`).
   Edged: the snow goes to the paper everywhere, leaving the paths, the ring and the trees as drawings, and above the long curved path the trees thin out with height, the darkest last (`scripts/horizon-edges.js`).
-  Ends *Circling Figures*.
+  Ends *Chief Marketing Officer*. Ended *Circling Figures* until that poem was withdrawn in December 2026.
 
 ## Muybridge's San Francisco, 1878
 
@@ -231,7 +231,7 @@ The naturalistic and pictorialist photographers who argued photography into an a
   https://commons.wikimedia.org/wiki/File:Panorama_of_San_Francisco_by_Eadweard_Muybridge,_1878.jpg
   From the 8458x900 file, cropped to 2537,54,2876×774, the middle third of the circle inside the mount; 2400x646, 186 kB. Horizon line at 0.42.
   Edged: the sky lifts to paper and the city ends on its own roofs and hills; the joins between the plates are healed out of the sky and left where they cross the city (`scripts/horizon-edges.js`).
-  Ends *The Economy*.
+  Ended *The Economy* until the poem was withdrawn in December 2026; now drawn only on the index.
 
 ## In the woods: Le Gray at Fontainebleau, Atget at Saint-Cloud
 
@@ -269,7 +269,7 @@ Things seen close rather than far: a trunk, roots, a path, a tree in mist. The h
   https://commons.wikimedia.org/wiki/File:-Leaf-_MET_DP167360.jpg
   From the 2439x1962 file, rotated 36.4° clockwise to lay the midrib level (`--rotate 36.4`, 3127x3027), cropped to 313,378,2502×1135, the upper half of the leaf, and negated; 2400x1089, 177 kB. Its darks are stretched to the house black again after the cut, since the mount it took away had been the darkest thing in the crop. Horizon line at 0.97, the midrib. Drawn whole from 0.42 down (`top`).
   Edged: found by its veins, which nothing else on the sheet has, and cut along its own teeth; the mount and the ground go to paper (`scripts/horizon-edges.js`). Printed as its own negative in dark mode, it is Talbot's negative again.
-  Ends *Song*.
+  Ended *Song* until the poem was withdrawn in December 2026; now drawn only on the index.
 
 ## A log jam on the Connecticut River, after 1898
 
@@ -278,7 +278,7 @@ Things seen close rather than far: a trunk, roots, a path, a tree in mist. The h
   https://commons.wikimedia.org/wiki/File:A_Log_Jam_on_the_Connecticut_River,_Connecticut_(NYPL_b12647398-69651).tiff
   From the 2408x1620 TIFF, cropped to 157,551,2071×948, inside the card's border and above its printed caption; 2071x948, 135 kB. Horizon line at 0.44, the jam's far edge. Drawn whole from 0.36 down (`top`). A colour postcard, so it carries the halftone of the press.
   Edged: the hill and the sky go, and the jam ends on its own far edge, with the far bank's trees kept as far as their darks carry them (`scripts/horizon-edges.js`).
-  Ends *The Carpenter*.
+  Ended *The Carpenter* until the poem was withdrawn in December 2026; now drawn only on the index.
 
 ## Ground, stone and fire
 
@@ -288,7 +288,7 @@ Dunes, standing stones, a ruined aqueduct and an eruption: ground that people cr
   Public domain (Google Art Project reproduction).
   https://commons.wikimedia.org/wiki/File:Timothy_O%27Sullivan_-_Sand_Dunes,_Carson_Desert,_Nevada_-_Google_Art_Project.jpg
   From the 3840x2805 file, cropped to 19,561,3802×1739; 2400x1098, 71 kB. Horizon line at 0.66.
-  Ends *The Horse*.
+  Ended *The Horse* until the poem was withdrawn in December 2026; now drawn only on the index.
 
 - `carnac.webp` — Agence Rol, Carnac, les alignements, 1924.
   Bibliothèque nationale de France, btv1b53136834j; public domain.

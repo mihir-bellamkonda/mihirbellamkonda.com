@@ -58,8 +58,34 @@ jobs:
           # From v4 it leaves out dotfiles unless asked; dist/.nojekyll is one.
           include-hidden-files: true
 
+      # deploy-pages looks the upload up by name, and the run's artifact list
+      # can lag the upload by seconds, once by 46 (actions/deploy-pages#451).
+      # It then fails with "No artifacts named github-pages", having deployed
+      # nothing. Re-running the job cannot recover it, since a second upload
+      # gives two artifacts of that name, so the retries are here instead. An
+      # immediate retry reads the same stale list; each one waits first.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait for the upload to be listed
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages, second attempt
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait longer for the upload to be listed
+        if: steps.deployment-retry.outcome == 'failure'
+        run: sleep 90
+
+      - name: Deploy to GitHub Pages, last attempt
+        id: deployment-last
+        if: steps.deployment-retry.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
       - name: Confirm the expected release is live
@@ -73,7 +99,7 @@ jobs:
           SITE_URL: https://mihirbellamkonda.com
 
       - name: Check publisher links
-        if: ${{ !cancelled() && steps.deployment.outcome == 'success' }}
+        if: ${{ !cancelled() && (steps.deployment.outcome == 'success' || steps.deployment-retry.outcome == 'success' || steps.deployment-last.outcome == 'success') }}
         run: npm run check:links
 
       - name: Keep browser failure reports

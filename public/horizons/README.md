@@ -107,7 +107,7 @@ federal government is public domain in the United States.
   U.S. National Archives, NARA 519935, made for the Department of the Interior; a federal work, public domain.
   https://commons.wikimedia.org/wiki/File:%22Owens_Valley_from_Sawmill_Pass,_Kings_River_Canyon_(Proposed_as_a_national_park),%22_California,_1936.,_ca._1936_-_NARA_-_519935.jpg
   From the 2000x1447 file, cropped to 0,0,2000×912; 2000x912, 115 kB. Horizon line at 0.32. Sky lifted to the paper (`--lift 0.32`).
-  Ends *Shepherd*. Ended *Talking to Waiter* until that poem was withdrawn in December 2026.
+  Ended *Talking to Waiter* and then *Shepherd*, until each was withdrawn in December 2026.
 
 - `fishing-cone.webp` — Ansel Adams, The Fishing Cone — Yellowstone Lake, Yellowstone National Park, Wyoming, 1933–42.
   U.S. National Archives, NARA 520002, made for the Department of the Interior; a federal work, public domain.

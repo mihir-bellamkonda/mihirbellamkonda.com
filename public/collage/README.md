@@ -145,16 +145,10 @@ caption, label, album page or plate number survives into the folio.
   Cropped off its grey mount. A flight of steps repeating up the frame.
   Used under *Dream*; under *Talking to Waiter* until it was withdrawn.
 
-- `plaster-doorway.webp` — Unknown, *[Doorway Into Crumbling Brick Building]*,
-  1850s. The Metropolitan Museum of Art, object 270332, public domain (Open
-  Access). https://www.metmuseum.org/art/collection/search/270332
-  Cropped just inside the print. Plain rotting wall, no ornament.
-  Used under *Shepherd*; under *Humility* until it was withdrawn.
-
 ## Drawn fragments
 
 Made for this site, deterministic, no rights encumbrance. Six marks shared
-across nineteen poems on purpose: a found engraving at this scale always brings
+across eighteen poems on purpose: a found engraving at this scale always brings
 labels and micro-detail with it, and the whole point of this layer is that
 there is almost nothing in it.
 

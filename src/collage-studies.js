@@ -83,10 +83,6 @@ const studies = {
   dream: {
     kind: 'field', focus: '50% 52%',
     primary: '/collage/garden-stairs.webp', secondary: '/collage/orbit-trace.svg'
-  },
-  shepherd: {
-    kind: 'field', focus: '50% 48%',
-    primary: '/collage/plaster-doorway.webp', secondary: '/collage/plumb-lines.svg'
   }
 };
 

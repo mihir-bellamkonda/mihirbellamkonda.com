@@ -31,8 +31,7 @@ export const specimenVocabulary = {
   'the-tailors': ['durability', 'hickory', 'buttonhole', 'scars'],
   'home-alone': ['petting', 'couch', 'kitchen', 'drying'],
   'chief-marketing-officer': ['faith', 'street', 'mug', 'money'],
-  dream: ['alive', 'honey', 'clay', 'clover'],
-  shepherd: ['vicious', 'pines', 'sheep', 'heat']
+  dream: ['alive', 'honey', 'clay', 'clover']
 };
 
 export function normalizeWords(value) {

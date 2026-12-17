@@ -904,7 +904,8 @@ number, and how to put it back. Their old pages 404 now, which is correct.
 Later that month three came in from the October and November workspaces —
 Chief Marketing Officer, Dream and Shepherd, which the poet chose not to
 send — and took over three of the withdrawn poems' plates and horizons,
-bringing the book to nineteen. Before any poem goes in, search the poet's
+bringing the book to nineteen. Shepherd was taken out again on 17 December,
+leaving eighteen. Before any poem goes in, search the poet's
 Drive for a phrase from it: a poem in a journal packet, a contest entry or a
 manuscript is going out. Ask before adding an unpublished poem: it is the
 poet's call whether a poem is one they will never send.

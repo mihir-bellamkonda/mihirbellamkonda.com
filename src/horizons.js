@@ -24,9 +24,8 @@
  * echo the poem has to be read to hear. Summer, which sings "This land is your
  * land", ends on Lange's tractored-out farm of 1938; My Mentorship Problem,
  * whose mentor reaches for Goethe, ends on Vesuvius, which Goethe climbed
- * three times; Shepherd, who loves the cold and cannot love the southern
- * heat, on a high pass looking down into a desert valley; Brahmanda, which
- * ends the world on an egg, on the earth rising over the moon. Nothing in a band illustrates a line.
+ * three times; Brahmanda, which ends the world on an egg, on the earth rising
+ * over the moon. Nothing in a band illustrates a line.
  *
  * The index draws one at random on each visit, and the opening draws from
  * the still waters in OPENING — the same licence the name page's corner word
@@ -151,8 +150,7 @@ const POEMS = {
   'home-alone': 'broads-river',
   atlas: 'saint-cloud-roots',
   'chief-marketing-officer': 'madison-square',
-  dream: 'solar-ocean',
-  shepherd: 'owens-valley'
+  dream: 'solar-ocean'
 };
 
 // The opening draws from still water. A name and a paragraph sit over it and

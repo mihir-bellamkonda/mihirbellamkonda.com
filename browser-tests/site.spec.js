@@ -51,7 +51,7 @@ test('left open, the bio lets go of its words until only the name is left', asyn
   await page.clock.runFor(5 * 60_000);
   await expect(page.locator('.bio .word.gone')).toHaveCount(count);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mihir Bellamkonda');
-  await expect(page.locator('.bio')).toContainText('Brooklyn');
+  await expect(page.locator('.bio')).toContainText('New York');
   await fits(page);
 });
 

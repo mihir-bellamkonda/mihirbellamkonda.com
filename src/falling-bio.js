@@ -38,17 +38,17 @@ const UNEVEN = 1.2;
 
 /**
  * How readily a word lets go, against 1 for every word not named here, keyed
- * by its letters alone ("Brooklyn." is `brooklyn`, "@MihirWords," is
+ * by its letters alone ("New York." is `newyork`, "@MihirWords," is
  * `mihirwords`).
  *
- * Brooklyn goes first about three visits in four and is nearly always gone by
+ * New York goes first about three visits in four and is nearly always gone by
  * the second word. After it go the things a bio says that were least likely
  * to stay true: where the poet is based, the platforms (Twitter has already
  * been renamed out from under the link), the handle, the prize, and
  * "elsewhere".
  */
 export const PRONE = {
-  brooklyn: 250,
+  newyork: 250,
   twitter: 8,
   based: 5,
   mihirwords: 5,
@@ -67,7 +67,7 @@ export const HOLD = 0.002;
 const BREAK = /[ \t\n\r]/;
 
 // Punctuation comes off on its own, at its own time: the poet asked for it.
-// Only the marks that close or open a word, so "Brooklyn." is two pieces
+// Only the marks that close or open a word, so "New York." is two pieces
 // while the point in "St. Lawrence" stays with the abbreviation, and the @
 // stays with the handle. An apostrophe is never peeled off the end of a word,
 // because there it is usually a possessive.

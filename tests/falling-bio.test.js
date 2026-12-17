@@ -16,6 +16,7 @@ function seeded(seed) {
 
 const words = bioWords(BIO);
 const indexOf = text => words.findIndex(word => word.text === text);
+const NEW_YORK = 'New\u00a0York';
 
 test('the bio reads exactly as it did once it is cut into words', () => {
   const flat = BIO.map(piece => (typeof piece === 'string' ? piece : piece.text)).join('');
@@ -23,10 +24,10 @@ test('the bio reads exactly as it did once it is cut into words', () => {
 });
 
 test('punctuation comes off on its own, and a non-breaking space keeps a venue whole', () => {
-  assert.ok(indexOf('Brooklyn') >= 0);
-  assert.equal(indexOf('Brooklyn.'), -1);
-  assert.equal(words[indexOf('Brooklyn')].after, '');
-  assert.equal(words[indexOf('Brooklyn') + 1].text, '.');
+  assert.ok(indexOf(NEW_YORK) >= 0);
+  assert.equal(indexOf(NEW_YORK + '.'), -1);
+  assert.equal(words[indexOf(NEW_YORK)].after, '');
+  assert.equal(words[indexOf(NEW_YORK) + 1].text, '.');
   assert.ok(indexOf('Oxford Poetry') >= 0);
   assert.equal(words[indexOf('Oxford Poetry') + 1].text, ',');
   assert.equal(indexOf('Oxford'), -1);
@@ -50,18 +51,18 @@ test('a word weighs its letters, and a mark weighs least', () => {
   assert.ok(heft('poet') < heft('Variant Literature'));
 });
 
-test('Brooklyn usually goes first and is nearly always among the first two', () => {
-  const brooklyn = indexOf('Brooklyn');
+test('New York usually goes first and is nearly always among the first two', () => {
+  const newYork = indexOf(NEW_YORK);
   let first = 0;
   let early = 0;
   const runs = 2000;
   for (let seed = 1; seed <= runs; seed += 1) {
     const order = fallOrder(words, seeded(seed));
-    if (order[0] === brooklyn) first += 1;
-    if (order.slice(0, 2).includes(brooklyn)) early += 1;
+    if (order[0] === newYork) first += 1;
+    if (order.slice(0, 2).includes(newYork)) early += 1;
   }
-  assert.ok(first / runs > 0.65, `Brooklyn went first ${first} times in ${runs}`);
-  assert.ok(early / runs > 0.9, `Brooklyn was in the first two ${early} times in ${runs}`);
+  assert.ok(first / runs > 0.65, `New York went first ${first} times in ${runs}`);
+  assert.ok(early / runs > 0.9, `New York was in the first two ${early} times in ${runs}`);
 });
 
 test('the name and "is a poet" are the last words standing', () => {

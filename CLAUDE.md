@@ -939,8 +939,10 @@ the book's 1292 distinct words.
 
 **Left open, the bio comes off the page** until the page says only the name.
 Asked for by the poet in December 2026, with Brooklyn named as the word most
-likely to go. Nothing moves for the first twenty to thirty seconds, which is
-longer than the paragraph takes to read; then one piece at a time works
+likely to go. Later that month the bio moved from Brooklyn to New York, and
+New York took over the weight, held together by a non-breaking space so it
+leaves as one piece. Nothing moves for the first twenty to thirty seconds,
+which is longer than the paragraph takes to read; then one piece at a time works
 loose, tilts on the corner it is still stuck by, and falls off the foot of the
 screen. Two minutes from arrival the last one goes. It was first set to five,
 the plate's sitting; the poet asked for it compressed a fair bit — a reader on
@@ -966,7 +968,7 @@ twenty seconds about a third of the paragraph.
   is gone in about four seconds and a comma takes about nine, swinging the
   widest.
 - **Punctuation falls separately.** Also the poet's. A mark that closes or
-  opens a word is its own piece with its own place in the order, so Brooklyn
+  opens a word is its own piece with its own place in the order, so New York
   can go and leave its full stop standing. The point in "St. Lawrence" stays
   with the abbreviation, the @ with the handle, and an apostrophe at the end
   of a word is never taken, since it is usually a possessive. The pieces are
@@ -987,7 +989,7 @@ twenty seconds about a third of the paragraph.
   into its place while it holds keyboard focus.
 - **The order is drawn fresh each visit**, the name page's licence. Every word
   runs an exponential clock at its own rate and they leave in the order the
-  clocks ring. `PRONE` in `falling-bio.js` names the quick ones: Brooklyn at
+  clocks ring. `PRONE` in `falling-bio.js` names the quick ones: New York at
   250 against 1 (first about three visits in four, nearly always in the first
   two), then the platforms, the handle, "based", the prize and "elsewhere".
   `hold` in `src/bio.js` marks "Mihir Bellamkonda is a poet", which hangs on

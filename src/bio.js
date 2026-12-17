@@ -14,7 +14,7 @@
  */
 export const BIO = [
   { text: 'Mihir Bellamkonda is a poet', hold: true },
-  " based in Brooklyn. They were a finalist for Black Lawrence Press's St.\u00a0Lawrence Book Award, and their work appears in Oxford\u00a0Poetry, Nashville\u00a0Review, The\u00a0Offing, Variant\u00a0Literature, and elsewhere. They can be found on ",
+  " based in New\u00a0York. They were a finalist for Black Lawrence Press's St.\u00a0Lawrence Book Award, and their work appears in Oxford\u00a0Poetry, Nashville\u00a0Review, The\u00a0Offing, Variant\u00a0Literature, and elsewhere. They can be found on ",
   { text: 'Twitter', href: 'https://x.com/MihirWords' },
   ' and ',
   { text: 'Instagram', href: 'https://www.instagram.com/mihirwords/' },
